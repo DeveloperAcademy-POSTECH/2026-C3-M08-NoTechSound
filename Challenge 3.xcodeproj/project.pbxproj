@@ -6,14 +6,24 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		A1E37B222FCD4B65007D5FEE /* .gitignore in Resources */ = {isa = PBXBuildFile; fileRef = A1E37B212FCD4B5E007D5FEE /* .gitignore */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
-		A12345A42FC02EF5000BFF06 /* Challenge 3.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Challenge 3.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		A18E2AD12FC9160B001D865C /* Challenge 3.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Challenge 3.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1E37B212FCD4B5E007D5FEE /* .gitignore */ = {isa = PBXFileReference; lastKnownFileType = text; path = .gitignore; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		A12345A62FC02EF5000BFF06 /* Challenge 3 */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = "Challenge 3";
+			sourceTree = "<group>";
+		};
+		A1409EC32FC034B300A9FF5B /* .github */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = .github;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -32,17 +42,11 @@
 		A123459B2FC02EF5000BFF06 = {
 			isa = PBXGroup;
 			children = (
+				A1E37B212FCD4B5E007D5FEE /* .gitignore */,
+				A1409EC32FC034B300A9FF5B /* .github */,
+				A18E2AD12FC9160B001D865C /* Challenge 3.app */,
 				A12345A62FC02EF5000BFF06 /* Challenge 3 */,
-				A12345A52FC02EF5000BFF06 /* Products */,
 			);
-			sourceTree = "<group>";
-		};
-		A12345A52FC02EF5000BFF06 /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				A12345A42FC02EF5000BFF06 /* Challenge 3.app */,
-			);
-			name = Products;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -62,12 +66,13 @@
 			);
 			fileSystemSynchronizedGroups = (
 				A12345A62FC02EF5000BFF06 /* Challenge 3 */,
+				A1409EC32FC034B300A9FF5B /* .github */,
 			);
 			name = "Challenge 3";
 			packageProductDependencies = (
 			);
 			productName = "Challenge 3";
-			productReference = A12345A42FC02EF5000BFF06 /* Challenge 3.app */;
+			productReference = A18E2AD12FC9160B001D865C /* Challenge 3.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -95,7 +100,7 @@
 			mainGroup = A123459B2FC02EF5000BFF06;
 			minimizedProjectReferenceProxies = 1;
 			preferredProjectObjectVersion = 77;
-			productRefGroup = A12345A52FC02EF5000BFF06 /* Products */;
+			productRefGroup = A123459B2FC02EF5000BFF06;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
@@ -109,6 +114,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A1E37B222FCD4B65007D5FEE /* .gitignore in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -256,6 +262,8 @@
 				DEVELOPMENT_TEAM = 53H2JY443C;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Challenge-3-Info.plist";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "목소리를 분석하기 위해 마이크 권한을 허용해주세요.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -288,6 +296,8 @@
 				DEVELOPMENT_TEAM = 53H2JY443C;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Challenge-3-Info.plist";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "목소리를 분석하기 위해 마이크 권한을 허용해주세요.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
