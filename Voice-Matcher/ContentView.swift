@@ -10,17 +10,17 @@ struct ContentView: View {
     var body: some View {
         VStack(spacing: 32) {
             
-            Text("현재 단계: \(manager.currentStageIndex + 1) / \(manager.targetStages.count)")
+            Text("현재 단계: \(manager.matchingManager.currentStageIndex + 1) / \(manager.matchingManager.targetStages.count)")
                 .font(.headline)
                 .foregroundStyle(.blue)
             
             // MARK: - 단어 매칭 상태 표시
             HStack(spacing: 12) {
                 ForEach(
-                    Array(manager.targetStages[manager.currentStageIndex].enumerated()), id: \.offset) { index, word in
+                    Array(manager.matchingManager.targetStages[manager.matchingManager.currentStageIndex].enumerated()), id: \.offset) { index, word in
                         Text(word)
                             .font(.title2.bold())
-                            .foregroundColor(index <= manager.currentIndex ? .green : .gray)
+                            .foregroundColor(index <= manager.matchingManager.currentIndex ? .green : .gray)
                     }
             }
             
@@ -39,7 +39,7 @@ struct ContentView: View {
             .padding(.horizontal)
             
             // MARK: - 현재 매칭 인덱스
-            Text("currentIndex: \(manager.currentIndex)")
+            Text("currentIndex: \(manager.matchingManager.currentIndex)")
                 .font(.caption)
                 .foregroundColor(.secondary)
             
@@ -85,8 +85,8 @@ struct ContentView: View {
                     .cornerRadius(10)
                 
             }
-            .disabled(!manager.hasRecording(for: manager.currentStageIndex) || manager.isRecording)
-            .opacity(!manager.hasRecording(for: manager.currentStageIndex) || manager.isRecording ? 0.3 : 1.0)
+            .disabled(!manager.hasRecording(for: manager.matchingManager.currentStageIndex) || manager.isRecording)
+            .opacity(!manager.hasRecording(for: manager.matchingManager.currentStageIndex) || manager.isRecording ? 0.3 : 1.0)
             
         
             
@@ -104,8 +104,8 @@ struct ContentView: View {
                     .foregroundColor(.white)
                     .cornerRadius(10)
             }
-            .disabled(!manager.isStageRecorded || manager.isLastStage)
-            .opacity(!manager.isStageRecorded || manager.isLastStage ? 0.3 : 1.0)
+            .disabled(!manager.isStageRecorded || manager.matchingManager.isLastStage)
+            .opacity(!manager.isStageRecorded || manager.matchingManager.isLastStage ? 0.3 : 1.0)
             
             // 완료 버튼
             Button(action: {
@@ -120,8 +120,8 @@ struct ContentView: View {
                     .foregroundColor(.white)
                     .cornerRadius(10)
             }
-            .disabled(!manager.isCurrentStageComplete || !manager.isLastStage)
-            .opacity(!manager.isCurrentStageComplete || !manager.isLastStage ? 0.3 : 1.0)
+            .disabled(!manager.matchingManager.isCurrentStageComplete || !manager.matchingManager.isLastStage)
+            .opacity(!manager.matchingManager.isCurrentStageComplete || !manager.matchingManager.isLastStage ? 0.3 : 1.0)
             
             
             

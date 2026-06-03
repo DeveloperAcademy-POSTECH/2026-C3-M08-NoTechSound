@@ -18,26 +18,13 @@ class SpeechMatcherManager: NSObject, ObservableObject {
     
     // MARK: - Published Properties
     @Published var recognizedText: String = ""      // 실시간 인식된 텍스트
-    @Published var currentIndex: Int = -1           // 현재 단계에서 매칭된 마지막 단어 인덱스
-    @Published var currentStageIndex: Int = 0       // 현재 진행 중인 단계 (0부터 시작)
     @Published var isRecording: Bool = false        // 녹음 중/or not 여부
     @Published var errorMessage: String? = nil      // 에러 메시지 (없으면 nil)
     @Published var isStageRecorded: Bool = false    // 현재 단계 녹음 완료 여부
     @Published var playbackManager = PlaybackManager()
-
+    @Published var matchingManager = MatchingManager()
     
     
-    // MARK: - Target Words
-    let targetStages: [[String]] = [
-        //1단계
-        ["안녕", "하세요"],
-        //2단계
-        ["만나서", "반가워요"],
-        //3단계
-        // ["안녕", "하세요"],
-        //4단계
-        // ["만나서", "반가워요"]
-    ]
     
     // MARK: - Private Properties
     private var audioEngine = AVAudioEngine()
@@ -88,7 +75,7 @@ class SpeechMatcherManager: NSObject, ObservableObject {
         recognitionTask = nil
         
         if let audioFile = audioFile {
-            recordingURLs[currentStageIndex] = audioFile.url
+            recordingURLs[matchingManager.currentStageIndex] = audioFile.url
             print("저장완료: \(audioFile.url.lastPathComponent)")
         }
         audioFile = nil
@@ -97,58 +84,18 @@ class SpeechMatcherManager: NSObject, ObservableObject {
         isStageRecorded = true
     }
     
-    // MARK: - Matching Logic
     
-    /// 인식된 텍스트와 targetWords를 앞에서부터 순서대로 매칭
-    /// 띄어쓰기 오류를 허용하기 위해 공백 제거 후 비교 :: 산 토끼 = 산토끼
-    func checkMatching(recognizedText: String) -> Int {
-        // 공백 제거한 인식 텍스트
-        let cleanedRecognized = recognizedText
-            .replacingOccurrences(of: " ", with: "")
-            .replacingOccurrences(of: "\n", with: "")
-        
-        let currentStageWords = targetStages[currentStageIndex]
-        
-        // targetWords를 순서대로 붙여서 누적 매칭
-        var cumulativeTarget = ""
-        var matchedIndex = -1
-        
-        for (index, word) in currentStageWords.enumerated() {
-            // 공백 제거한 단어
-            let cleanedWord = word.replacingOccurrences(of: " ", with: "")
-            cumulativeTarget += cleanedWord
-            
-            // 인식 텍스트가 누적 타겟 문자열을 포함하는지 확인
-            if cleanedRecognized.contains(cumulativeTarget) {
-                matchedIndex = index
-            } else {
-                // 순서가 깨지면 더 이상 확인하지 않음
-                break
-            }
-        }
-        
-        return matchedIndex
-    }
-    // MARK: - Stage control
-    /// 현재 단계의 모든 단어를 매칭했는가
-    var isCurrentStageComplete: Bool {
-        currentIndex == targetStages[currentStageIndex].count - 1
-    }
-    
-    var isLastStage: Bool {
-        currentStageIndex == targetStages.count - 1
-    }
-    
+    // 다음단계로 이동
     func goToNextStage() {
-        guard !isLastStage else { return }
         if isRecording { stopRecording() }
-        currentStageIndex += 1
-        currentIndex = -1
+        matchingManager.goToNextStage()
         recognizedText = ""
         isStageRecorded = false
         errorMessage = nil
     }
     
+    
+   
     
     //MARK: - Playback (다시듣기)
     /// 특정 단계 녹음 파일 재생
@@ -172,7 +119,7 @@ class SpeechMatcherManager: NSObject, ObservableObject {
 
     /// 현재 단계 녹음 다시 듣기
     func playCurrentRecording() {
-        playRecording(for: currentStageIndex)
+        playRecording(for: matchingManager.currentStageIndex)
     }
     
     /// 모든 녹음 파일 URL 반환 (ML 전달용)
@@ -227,10 +174,10 @@ class SpeechMatcherManager: NSObject, ObservableObject {
                 let text = result.bestTranscription.formattedString
                 Task { @MainActor in
                     self.recognizedText = text
-                    let newIndex = self.checkMatching(recognizedText: text)
+                    let newIndex = self.matchingManager.checkMatching(recognizedText: text)
                     // currentIndex는 단방향 증가 (뒤로 돌아가지 않음)
-                    if newIndex > self.currentIndex {
-                        self.currentIndex = newIndex
+                    if newIndex > self.matchingManager.currentIndex {
+                        self.matchingManager.currentIndex = newIndex
                     }
                 }
             }
@@ -260,7 +207,7 @@ class SpeechMatcherManager: NSObject, ObservableObject {
         
         
         // 녹음 파일 생성
-        let url = recordingURL(for: currentStageIndex)
+        let url = recordingURL(for: matchingManager.currentStageIndex)
         let settings: [String:Any] = [
             AVFormatIDKey: Int(kAudioFormatMPEG4AAC),
             AVSampleRateKey: recordingFormat.sampleRate,
@@ -283,7 +230,7 @@ class SpeechMatcherManager: NSObject, ObservableObject {
         
         // 상태 초기화
         recognizedText = ""
-        currentIndex = -1
+        matchingManager.currentIndex = -1
         errorMessage = nil
         isRecording = true
         
