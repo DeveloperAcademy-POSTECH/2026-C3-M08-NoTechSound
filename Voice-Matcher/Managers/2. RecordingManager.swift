@@ -159,10 +159,12 @@ class RecordingManager: ObservableObject {
         
         let url = recordingURL(for: stageIndex)
         let settings: [String: Any] = [
-            AVFormatIDKey: Int(kAudioFormatMPEG4AAC),
+            AVFormatIDKey: Int(kAudioFormatLinearPCM),
             AVSampleRateKey: recordingFormat.sampleRate,
             AVNumberOfChannelsKey: 1,
-            AVEncoderAudioQualityKey: AVAudioQuality.high.rawValue
+            AVLinearPCMBitDepthKey: 16,
+            AVLinearPCMIsFloatKey: false,
+            AVLinearPCMIsBigEndianKey: false
         ]
         audioFile = try AVAudioFile(forWriting: url, settings: settings, commonFormat: .pcmFormatFloat32, interleaved: false)
         
@@ -182,7 +184,7 @@ class RecordingManager: ObservableObject {
     
     private func recordingURL(for stageIndex: Int) -> URL {
         let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
-        return docs.appendingPathComponent("stage_\(stageIndex).m4a")
+        return docs.appendingPathComponent("stage_\(stageIndex).wav")
     }
     
     // MARK: - Error Types
