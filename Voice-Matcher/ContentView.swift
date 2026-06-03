@@ -6,6 +6,17 @@ import SwiftUI
 struct ContentView: View {
     
     @StateObject private var manager = SpeechMatcherManager()
+    @ObservedObject private var recordingManager: RecordingManager
+    @ObservedObject private var matchingManager: MatchingManager
+    @ObservedObject private var playbackManager: PlaybackManager
+    
+    init() {
+        let m = SpeechMatcherManager()
+        _manager = StateObject(wrappedValue: m)
+        _recordingManager = ObservedObject(wrappedValue: m.recordingManager)
+        _matchingManager = ObservedObject(wrappedValue: m.matchingManager)
+        _playbackManager = ObservedObject(wrappedValue: m.playbackManager)
+    }
     
     var body: some View {
         VStack(spacing: 32) {
@@ -29,7 +40,7 @@ struct ContentView: View {
                 Text("인식된 텍스트")
                     .font(.caption)
                     .foregroundColor(.secondary)
-                Text(manager.recognizedText.isEmpty ? "…" : manager.recognizedText)
+                Text(manager.recordingManager.recognizedText.isEmpty ? "…" : manager.recordingManager.recognizedText)
                     .font(.body)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding()
@@ -44,7 +55,7 @@ struct ContentView: View {
                 .foregroundColor(.secondary)
             
             // MARK: - 에러 메시지
-            if let error = manager.errorMessage {
+            if let error = manager.recordingManager.errorMessage {
                 Text(error)
                     .font(.caption)
                     .foregroundColor(.red)
@@ -54,17 +65,17 @@ struct ContentView: View {
             
             // MARK: - 녹음 제어 버튼
             Button(action: {
-                if manager.isRecording {
+                if manager.recordingManager.isRecording {
                     manager.stopRecording()
                 } else {
                     manager.startRecording()
                 }
             }) {
-                Text(manager.isRecording ? "녹음 종료" : "녹음 시작")
+                Text(manager.recordingManager.isRecording ? "녹음 종료" : "녹음 시작")
                     .font(.headline)
                     .padding(.horizontal, 32)
                     .padding(.vertical, 12)
-                    .background(manager.isRecording ? Color.red : Color.blue)
+                    .background(manager.recordingManager.isRecording ? Color.red : Color.blue)
                     .foregroundColor(.white)
                     .cornerRadius(10)
             }
@@ -85,8 +96,8 @@ struct ContentView: View {
                     .cornerRadius(10)
                 
             }
-            .disabled(!manager.hasRecording(for: manager.matchingManager.currentStageIndex) || manager.isRecording)
-            .opacity(!manager.hasRecording(for: manager.matchingManager.currentStageIndex) || manager.isRecording ? 0.3 : 1.0)
+            .disabled(!manager.hasRecording(for: manager.matchingManager.currentStageIndex) || manager.recordingManager.isRecording)
+            .opacity(!manager.hasRecording(for: manager.matchingManager.currentStageIndex) || manager.recordingManager.isRecording ? 0.3 : 1.0)
             
         
             
@@ -104,15 +115,15 @@ struct ContentView: View {
                     .foregroundColor(.white)
                     .cornerRadius(10)
             }
-            .disabled(!manager.isStageRecorded || manager.matchingManager.isLastStage)
-            .opacity(!manager.isStageRecorded || manager.matchingManager.isLastStage ? 0.3 : 1.0)
+            .disabled(!manager.recordingManager.isStageRecorded || manager.matchingManager.isLastStage)
+            .opacity(!manager.recordingManager.isStageRecorded || manager.matchingManager.isLastStage ? 0.3 : 1.0)
             
             // 완료 버튼
             Button(action: {
                 let allFiles = manager.allRecordingURLs()
                 print("ML 전달 준비: \(allFiles)")
             }) {
-                Text("완료, 결과확인")
+                Text("결과확인")
                     .font(.headline)
                     .padding(.horizontal, 32)
                     .padding(.vertical, 12)

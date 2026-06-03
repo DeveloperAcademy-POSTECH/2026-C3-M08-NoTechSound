@@ -17,81 +17,44 @@ import Combine
 class SpeechMatcherManager: NSObject, ObservableObject {
     
     // MARK: - Published Properties
-    @Published var recognizedText: String = ""      // 실시간 인식된 텍스트
-    @Published var isRecording: Bool = false        // 녹음 중/or not 여부
-    @Published var errorMessage: String? = nil      // 에러 메시지 (없으면 nil)
-    @Published var isStageRecorded: Bool = false    // 현재 단계 녹음 완료 여부
     @Published var playbackManager = PlaybackManager()
     @Published var matchingManager = MatchingManager()
+    @Published var recordingManager = RecordingManager()
     
-    
-    
-    // MARK: - Private Properties
-    private var audioEngine = AVAudioEngine()
-    private var speechRecognizer: SFSpeechRecognizer?
-    private var recognitionRequest: SFSpeechAudioBufferRecognitionRequest?
-    private var recognitionTask: SFSpeechRecognitionTask?
-    private var audioFile: AVAudioFile?
-    private var recordingURLs: [Int: URL] = [:]
     
     
     // MARK: - Init
     override init() {
         super.init()
-        speechRecognizer = SFSpeechRecognizer(locale: Locale(identifier: "ko-KR"))
-    }
-    
-    // MARK: - Public Methods
-    
-    /// 권한 확인 후 녹음 시작
-    func startRecording() {
-        requestPermissions { [weak self] granted in
+        recordingManager.onTextRecognized = { [weak self] text in
             guard let self = self else { return }
-            if granted {
-                Task { @MainActor in
-                    do {
-                        try self.startSpeechRecognition()
-                    } catch {
-                        self.errorMessage = "음성 인식 시작 실패: \(error.localizedDescription)"
-                    }
-                }
-            } else {
-                Task { @MainActor in
-                    self.errorMessage = "마이크 또는 음성 인식 권한이 없습니다."
-                }
+            let newIndex = self.matchingManager.checkMatching(recognizedText: text)
+            if newIndex > self.matchingManager.currentIndex {
+                self.matchingManager.currentIndex = newIndex
             }
         }
     }
     
-    /// 녹음 종료
-    func stopRecording() {
-        guard isRecording else { return }
-        
-        audioEngine.stop()
-        audioEngine.inputNode.removeTap(onBus: 0)
-        recognitionRequest?.endAudio()
-        recognitionTask?.cancel()
-        recognitionRequest = nil
-        recognitionTask = nil
-        
-        if let audioFile = audioFile {
-            recordingURLs[matchingManager.currentStageIndex] = audioFile.url
-            print("저장완료: \(audioFile.url.lastPathComponent)")
-        }
-        audioFile = nil
-        
-        isRecording = false
-        isStageRecorded = true
+    
+    
+    // MARK: - Public Methods
+    /// 녹음시작
+    func startRecording() {
+        recordingManager.startRecording(for: matchingManager.currentStageIndex)
     }
     
+    /// 녹음종료
+    func stopRecording() {
+        recordingManager.stopRecording(for: matchingManager.currentStageIndex)
+    }
     
     // 다음단계로 이동
     func goToNextStage() {
-        if isRecording { stopRecording() }
+        if recordingManager.isRecording { stopRecording() }
         matchingManager.goToNextStage()
-        recognizedText = ""
-        isStageRecorded = false
-        errorMessage = nil
+        recordingManager.recognizedText = ""
+        recordingManager.isStageRecorded = false
+        recordingManager.errorMessage = nil
     }
     
     
@@ -101,12 +64,12 @@ class SpeechMatcherManager: NSObject, ObservableObject {
     /// 특정 단계 녹음 파일 재생
     /// 특정 단계 녹음 존재 여부 확인
     func hasRecording(for stageIndex: Int) -> Bool {
-        return recordingURLs[stageIndex] != nil
+        return recordingManager.recordingURLs[stageIndex] != nil
     }
     
     func playRecording(for stageIndex: Int) {
-        guard let url = recordingURLs[stageIndex] else {
-            errorMessage = "\(stageIndex + 1) 단계의 녹음 파일이 없습니다."
+        guard let url = recordingManager.recordingURLs[stageIndex] else {
+            recordingManager.errorMessage = "\(stageIndex + 1) 단계의 녹음 파일이 없습니다."
             return
         }
         playbackManager.play(url: url)
@@ -124,135 +87,7 @@ class SpeechMatcherManager: NSObject, ObservableObject {
     
     /// 모든 녹음 파일 URL 반환 (ML 전달용)
     func allRecordingURLs() -> [Int: URL] {
-        return recordingURLs
-    }
-    
-    
-    
-    // MARK: - Private Methods
-    
-    private func requestPermissions(completion: @escaping (Bool) -> Void) {
-        SFSpeechRecognizer.requestAuthorization { authStatus in
-            guard authStatus == .authorized else {
-                completion(false)
-                return
-            }
-            AVAudioApplication.requestRecordPermission { granted in
-                completion(granted)
-            }
-        }
-    }
-    
-    private func startSpeechRecognition() throws {
-        // 이전 세션 정리
-        stopRecording()
-        
-        // 인식기 확인
-        guard let speechRecognizer = speechRecognizer, speechRecognizer.isAvailable else {
-            throw SpeechError.recognizerUnavailable
-        }
-        
-        // 오디오 세션 설정
-        let audioSession = AVAudioSession.sharedInstance()
-        try audioSession.setCategory(.record, mode: .measurement, options: .duckOthers)
-        try audioSession.setActive(true, options: .notifyOthersOnDeactivation)
-        
-        // 인식 요청 생성
-        recognitionRequest = SFSpeechAudioBufferRecognitionRequest()
-        guard let recognitionRequest = recognitionRequest else {
-            throw SpeechError.requestCreationFailed
-        }
-        
-        // 부분 결과(실시간) 활성화
-        recognitionRequest.shouldReportPartialResults = true
-        
-        // 인식 태스크 시작
-        recognitionTask = speechRecognizer.recognitionTask(with: recognitionRequest) { [weak self] result, error in
-            guard let self = self else { return }
-            
-            if let result = result {
-                let text = result.bestTranscription.formattedString
-                Task { @MainActor in
-                    self.recognizedText = text
-                    let newIndex = self.matchingManager.checkMatching(recognizedText: text)
-                    // currentIndex는 단방향 증가 (뒤로 돌아가지 않음)
-                    if newIndex > self.matchingManager.currentIndex {
-                        self.matchingManager.currentIndex = newIndex
-                    }
-                }
-            }
-            
-            if let error = error {
-                let nsError = error as NSError
-                // error 216 = 사용자가 직접 중단한 경우 (정상 종료), 무시
-                guard nsError.code != 216 else { return }
-                Task { @MainActor in
-                    self.errorMessage = "인식 오류: \(error.localizedDescription)"
-                    self.stopRecording()
-                }
-            }
-            
-            if result?.isFinal == true {
-                Task { @MainActor in
-                    self.stopRecording()
-                }
-            }
-        }
-        
-        
-        
-        // 오디오 탭 설정
-        let inputNode = audioEngine.inputNode
-        let recordingFormat = inputNode.outputFormat(forBus: 0)
-        
-        
-        // 녹음 파일 생성
-        let url = recordingURL(for: matchingManager.currentStageIndex)
-        let settings: [String:Any] = [
-            AVFormatIDKey: Int(kAudioFormatMPEG4AAC),
-            AVSampleRateKey: recordingFormat.sampleRate,
-            AVNumberOfChannelsKey: 1,
-            AVEncoderAudioQualityKey: AVAudioQuality.high.rawValue
-        ]
-        audioFile = try AVAudioFile(forWriting: url, settings: settings, commonFormat: .pcmFormatFloat32, interleaved: false)
-        
-        //installTap
-        inputNode.installTap(onBus: 0, bufferSize: 1024, format: recordingFormat) { buffer, _ in
-            self.recognitionRequest?.append(buffer)
-            try? self.audioFile?.write(from: buffer)
-        }
-        
-        
-        
-        // 오디오 엔진 시작
-        audioEngine.prepare()
-        try audioEngine.start()
-        
-        // 상태 초기화
-        recognizedText = ""
-        matchingManager.currentIndex = -1
-        errorMessage = nil
-        isRecording = true
-        
-        
-    }
-    private func recordingURL(for stageIndex: Int) -> URL {
-        let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask) [0]
-        return docs.appendingPathComponent("stage_\(stageIndex).m4a")
-    }
-    
-    // MARK: - Error Types
-    
-    enum SpeechError: Error, LocalizedError {
-        case recognizerUnavailable
-        case requestCreationFailed
-        
-        var errorDescription: String? {
-            switch self {
-            case .recognizerUnavailable: return "음성 인식기를 사용할 수 없습니다."
-            case .requestCreationFailed: return "인식 요청 생성에 실패했습니다."
-            }
-        }
+        return recordingManager.recordingURLs
     }
     
     
