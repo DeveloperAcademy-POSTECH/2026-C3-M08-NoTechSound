@@ -19,9 +19,11 @@ import Speech
 class SpeechMatcherManager: NSObject {
     
     // MARK: - Published Properties
-     var playbackManager = PlaybackManager()
-     var matchingManager = MatchingManager()
-     var recordingManager = RecordingManager()
+    var playbackManager = PlaybackManager()
+    var matchingManager = MatchingManager()
+    var recordingManager = RecordingManager()
+    var waveformManager = WaveformManager()
+    
     
     // MARK: - Init
     override init() {
@@ -31,6 +33,20 @@ class SpeechMatcherManager: NSObject {
             let newIndex = self.matchingManager.checkMatching(recognizedText: text)
             if newIndex > self.matchingManager.currentIndex {
                 self.matchingManager.currentIndex = newIndex
+            }
+        }
+        
+        recordingManager.onBufferCaptured = { [weak self] buffer in
+            guard let self = self else { return }
+            Task { @MainActor in
+                self.waveformManager.process(buffer: buffer)
+            }
+        }
+
+        playbackManager.onBufferCaptured = { [weak self] buffer in
+            guard let self = self else { return }
+            Task { @MainActor in
+                self.waveformManager.process(buffer: buffer)
             }
         }
     }
@@ -54,6 +70,7 @@ class SpeechMatcherManager: NSObject {
         recordingManager.recognizedText = ""
         recordingManager.isStageRecorded = false
         recordingManager.errorMessage = nil
+        waveformManager.reset()
     }
     
     

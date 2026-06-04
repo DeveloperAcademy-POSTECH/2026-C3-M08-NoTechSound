@@ -18,6 +18,7 @@ class RecordingManager {
     var isStageRecorded: Bool = false    // 현재 단계 녹음 완료 여부
     var errorMessage: String? = nil      // 에러 메시지 (없으면 nil)
     
+    
     // MARK: - Private Properties
     private var audioEngine = AVAudioEngine()
     private var speechRecognizer: SFSpeechRecognizer?
@@ -28,6 +29,8 @@ class RecordingManager {
     
     // MARK: - Callbacks
     var onTextRecognized: ((String) -> Void)?       // 텍스트 인식될 때마다 호출
+    var onBufferCaptured: ((AVAudioPCMBuffer) -> Void)?
+
     
     // MARK: - Init
     init() {
@@ -168,9 +171,11 @@ class RecordingManager {
         ]
         audioFile = try AVAudioFile(forWriting: url, settings: settings, commonFormat: .pcmFormatFloat32, interleaved: false)
         
-        inputNode.installTap(onBus: 0, bufferSize: 1024, format: recordingFormat) { buffer, _ in
+        inputNode.installTap(onBus: 0, bufferSize: 1024, format: recordingFormat) { [weak self] buffer, _ in
+            guard let self = self else { return }
             self.recognitionRequest?.append(buffer)
             try? self.audioFile?.write(from: buffer)
+            self.onBufferCaptured?(buffer)
         }
         
         audioEngine.prepare()

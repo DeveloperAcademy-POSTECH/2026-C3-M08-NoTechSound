@@ -53,6 +53,12 @@ struct ContentView: View {
                     .padding(.horizontal)
             }
             
+            // MARK: - Waveform
+            WaveformView(
+                samples: manager.waveformManager.audioSamples,
+                isActive: manager.recordingManager.isRecording || manager.playbackManager.isPlaying
+            )
+            
             // MARK: - 녹음 제어 버튼
             Button(action: {
                 if manager.recordingManager.isRecording {
@@ -89,7 +95,7 @@ struct ContentView: View {
             .disabled(!manager.hasRecording(for: manager.matchingManager.currentStageIndex) || manager.recordingManager.isRecording)
             .opacity(!manager.hasRecording(for: manager.matchingManager.currentStageIndex) || manager.recordingManager.isRecording ? 0.3 : 1.0)
             
-        
+            
             
             
             
