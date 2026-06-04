@@ -6,14 +6,14 @@
 //
 
 import Foundation
-import Combine
 
 @MainActor
-class MatchingManager: ObservableObject {
+@Observable
+class MatchingManager {
     
     // MARK: - Published Properties
-    @Published var currentIndex: Int = -1           // 현재 단계에서 매칭된 마지막 단어 인덱스
-    @Published var currentStageIndex: Int = 0       // 현재 진행 중인 단계 (0부터 시작)
+    var currentIndex: Int = -1           // 현재 단계에서 매칭된 마지막 단어 인덱스
+    var currentStageIndex: Int = 0       // 현재 진행 중인 단계 (0부터 시작)
     
     // MARK: - Target Words
     let targetStages: [[String]] = [

@@ -7,16 +7,16 @@
 import Foundation
 import AVFoundation
 import Speech
-import Combine
 
 @MainActor
-class RecordingManager: ObservableObject {
+@Observable
+class RecordingManager {
     
     // MARK: - Published Properties
-    @Published var recognizedText: String = ""      // 실시간 인식된 텍스트
-    @Published var isRecording: Bool = false        // 녹음 중 여부
-    @Published var isStageRecorded: Bool = false    // 현재 단계 녹음 완료 여부
-    @Published var errorMessage: String? = nil      // 에러 메시지 (없으면 nil)
+    var recognizedText: String = ""      // 실시간 인식된 텍스트
+    var isRecording: Bool = false        // 녹음 중 여부
+    var isStageRecorded: Bool = false    // 현재 단계 녹음 완료 여부
+    var errorMessage: String? = nil      // 에러 메시지 (없으면 nil)
     
     // MARK: - Private Properties
     private var audioEngine = AVAudioEngine()

@@ -5,18 +5,8 @@ import SwiftUI
 
 struct ContentView: View {
     
-    @StateObject private var manager = SpeechMatcherManager()
-    @ObservedObject private var recordingManager: RecordingManager
-    @ObservedObject private var matchingManager: MatchingManager
-    @ObservedObject private var playbackManager: PlaybackManager
+    @State var manager = SpeechMatcherManager()
     
-    init() {
-        let m = SpeechMatcherManager()
-        _manager = StateObject(wrappedValue: m)
-        _recordingManager = ObservedObject(wrappedValue: m.recordingManager)
-        _matchingManager = ObservedObject(wrappedValue: m.matchingManager)
-        _playbackManager = ObservedObject(wrappedValue: m.playbackManager)
-    }
     
     var body: some View {
         VStack(spacing: 32) {
@@ -144,4 +134,3 @@ struct ContentView: View {
 #Preview {
     ContentView()
 }
-

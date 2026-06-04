@@ -5,14 +5,15 @@
 
 import Foundation
 import AVFoundation
-import Combine
 
 @MainActor
-class PlaybackManager: NSObject, ObservableObject, AVAudioPlayerDelegate {
+@Observable
+
+class PlaybackManager: NSObject, AVAudioPlayerDelegate {
     
     // MARK: - Published Properties
-    @Published var isPlaying: Bool = false          // 재생 중 여부
-    @Published var errorMessage: String? = nil      // 에러 메시지 (없으면 nil)
+     var isPlaying: Bool = false          // 재생 중 여부
+     var errorMessage: String? = nil      // 에러 메시지 (없으면 nil)
     
     // MARK: - Private Properties
     private var audioPlayer: AVAudioPlayer?

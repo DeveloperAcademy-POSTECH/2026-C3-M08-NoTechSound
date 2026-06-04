@@ -11,17 +11,17 @@
 import Foundation
 import AVFoundation
 import Speech
-import Combine
+
 
 @MainActor
-class SpeechMatcherManager: NSObject, ObservableObject {
+@Observable
+
+class SpeechMatcherManager: NSObject {
     
     // MARK: - Published Properties
-    @Published var playbackManager = PlaybackManager()
-    @Published var matchingManager = MatchingManager()
-    @Published var recordingManager = RecordingManager()
-    
-    
+     var playbackManager = PlaybackManager()
+     var matchingManager = MatchingManager()
+     var recordingManager = RecordingManager()
     
     // MARK: - Init
     override init() {
@@ -34,7 +34,6 @@ class SpeechMatcherManager: NSObject, ObservableObject {
             }
         }
     }
-    
     
     
     // MARK: - Public Methods
@@ -58,8 +57,6 @@ class SpeechMatcherManager: NSObject, ObservableObject {
     }
     
     
-   
-    
     //MARK: - Playback (다시듣기)
     /// 특정 단계 녹음 파일 재생
     /// 특정 단계 녹음 존재 여부 확인
@@ -74,12 +71,12 @@ class SpeechMatcherManager: NSObject, ObservableObject {
         }
         playbackManager.play(url: url)
     }
-
+    
     /// 재생 중지
     func stopPlayback() {
         playbackManager.stop()
     }
-
+    
     /// 현재 단계 녹음 다시 듣기
     func playCurrentRecording() {
         playRecording(for: matchingManager.currentStageIndex)
@@ -89,7 +86,6 @@ class SpeechMatcherManager: NSObject, ObservableObject {
     func allRecordingURLs() -> [Int: URL] {
         return recordingManager.recordingURLs
     }
-    
     
 }
 
