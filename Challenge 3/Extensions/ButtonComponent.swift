@@ -5,6 +5,7 @@ struct ButtonComponent: View {
     enum Priority {
         case primary
         case secondary
+        case text
     }
     
     enum Status {
@@ -29,6 +30,8 @@ struct ButtonComponent: View {
                 .gray700
         case (.secondary, .disabled):
                 .gray600
+        case (.text, _):
+                .clear
         }
         
         let textColor: Color = switch (priority, status) {
@@ -40,6 +43,10 @@ struct ButtonComponent: View {
                 .gray400
         case (.secondary, .disabled):
                 .gray400
+        case (.text, .active):
+                .gray300
+        case (.text, .disabled):
+                .gray600
         }
         
         Button(action:
