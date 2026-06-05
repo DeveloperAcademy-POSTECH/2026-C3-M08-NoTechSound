@@ -2,6 +2,7 @@ import SwiftUI
 
 struct RecordingView: View {
     @State var recordingViewModel = RecordingViewModel()
+    @Environment(\.dismiss) var dismiss
     let background = Color("Gray900")
     
     var body: some View {
@@ -10,8 +11,17 @@ struct RecordingView: View {
                 .ignoresSafeArea(edges: .all)
             
             VStack(spacing: 0) {
-                IndicatorView(recordingViewModel: recordingViewModel)
-                    .padding(.bottom, 42)
+                HStack {
+                    Spacer()
+                    
+                    Button(action: { dismiss() }) { // 경고창 띄우고 dismiss() 호출하기
+                        Image("XIcon")
+                            .padding(.trailing, 20)
+                    }
+                }
+                
+//                IndicatorView(recordingViewModel: recordingViewModel)
+//                    .padding(.bottom, 42)
                 
                 ZStack {
                     Rectangle()
