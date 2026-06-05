@@ -4,6 +4,7 @@ struct RecordingView: View {
     @State var recordingViewModel = RecordingViewModel()
     @Environment(\.dismiss) var dismiss
     let background = Color("Gray900")
+    @State var showModal: Bool = false
     
     var body: some View {
         ZStack {
@@ -14,14 +15,14 @@ struct RecordingView: View {
                 HStack {
                     Spacer()
                     
-                    Button(action: { dismiss() }) { // 경고창 띄우고 dismiss() 호출하기
+                    Button(action: { showModal = true }) { // 경고창 띄우고 dismiss() 호출하기
                         Image("XIcon")
                             .padding(.trailing, 20)
                     }
                 }
                 
-//                IndicatorView(recordingViewModel: recordingViewModel)
-//                    .padding(.bottom, 42)
+                //                IndicatorView(recordingViewModel: recordingViewModel)
+                //                    .padding(.bottom, 42)
                 
                 ZStack {
                     Rectangle()
@@ -239,8 +240,16 @@ struct RecordingView: View {
                 
                 
             }
+            
+            if showModal {
+                RecordingEndAlertView(
+                    isPresented: $showModal,
+                    onDismissParent: {
+                        dismiss()
+                    })
+                .zIndex(1)
+            }
         }
-        
     }
 }
 
