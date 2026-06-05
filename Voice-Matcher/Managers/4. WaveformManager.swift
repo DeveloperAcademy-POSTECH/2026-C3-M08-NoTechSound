@@ -14,9 +14,13 @@ import AVFoundation
 class WaveformManager {
     
     // MARK: - Properties
+    private let barCount: Int = 50
     var audioSamples: [Float] = []
-    private let maxSampleCount: Int = 50
     
+    
+    init() {
+        audioSamples = Array(repeating: 0.0, count: 50)
+    }
     // MARK: - Public Methods
     
     /// 버퍼에서 진폭 계산 후 샘플 저장
@@ -25,14 +29,13 @@ class WaveformManager {
         let frameLength = Int(buffer.frameLength)
         let rms = sqrt((0..<frameLength).map { channelData[$0] * channelData[$0] }.reduce(0, +) / Float(frameLength))
         
-        audioSamples.append(rms)
-        if audioSamples.count > maxSampleCount {
             audioSamples.removeFirst()
-        }
+            audioSamples.append(rms)
+
     }
     
     /// 샘플 초기화
     func reset() {
-        audioSamples.removeAll()
+        audioSamples = Array(repeating: 0.0, count: barCount)
     }
 }
