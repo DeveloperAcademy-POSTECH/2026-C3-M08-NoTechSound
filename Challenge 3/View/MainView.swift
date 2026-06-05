@@ -1,0 +1,50 @@
+import SwiftUI
+
+struct MainView: View {
+    let background = Color("Gray900")
+    @State private var showRecordingView = false
+    
+    var body: some View {
+        ZStack {
+            background
+                .ignoresSafeArea(edges: .all)
+            
+            VStack(spacing: 0) {
+                Spacer()
+                
+                Text("🎤")
+                    .font(.custom("Pretendard-Bold", size: 70))
+                    .padding(.bottom, 22)
+                
+                Text("내 목소리는 누구와 닮았을까?")
+                    .frame(width: 338, height: 32)
+                    .font(.pretendardBold20)
+                    .foregroundStyle(Color("Gray50"))
+                    .tracking(-0.2)
+                    .padding(.bottom, 16)
+                
+                Text("녹음 한 번으로 나와 목소리가\n비슷한 가수를 찾아드려요.")
+                    .frame(width: 338, height: 58)
+                    .font(.pretendardRegular18)
+                    .foregroundStyle(Color("Gray300"))
+                    .tracking(-0.2)
+                    .lineSpacing(18 * 1.6 - 18)
+                    .multilineTextAlignment(.center)
+                
+                Spacer()
+                
+                ButtonComponent(width: 370, priority: .primary, status: .active, label: "녹음 시작하기") {
+                    showRecordingView = true
+                }
+                .padding(.bottom, 30)
+            }
+        }
+        .fullScreenCover(isPresented: $showRecordingView, onDismiss: { showRecordingView = false }) {
+            RecordingView()
+        }
+    }
+}
+
+#Preview {
+    MainView()
+}
