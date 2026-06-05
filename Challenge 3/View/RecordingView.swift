@@ -14,7 +14,7 @@ struct RecordingView: View {
                 HStack {
                     Spacer()
                     
-                    Button(action: {  }) { // 경고창 띄우고 dismiss() 호출하기
+                    Button(action: { dismiss() }) { // 경고창 띄우고 dismiss() 호출하기
                         Image("XIcon")
                             .padding(.trailing, 20)
                     }
