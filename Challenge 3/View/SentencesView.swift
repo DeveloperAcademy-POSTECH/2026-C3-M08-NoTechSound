@@ -43,12 +43,16 @@ struct SentencesView: View {
                                         .padding(.bottom, 30)
                                         .id(index)
                                         .onTapGesture {
-                                            if index <= recordingViewModel.canMoveTo {
-                                                withAnimation {
-                                                    proxy.scrollTo(index, anchor: .center)
+                                            if recordingViewModel.getStatus(at: index) != .recording {
+                                                if index <= recordingViewModel.canMoveTo {
+                                                    recordingViewModel.recordStarted = false
+                                                    recordingViewModel.recordPending = recordingViewModel.sentences[index].isRecorded
+                                                    withAnimation {
+                                                        proxy.scrollTo(index, anchor: .center)
+                                                    }
+                                                    recordingViewModel.currentIndex = index
+                                                    recordingViewModel.highlightSentence(at: index)
                                                 }
-                                                recordingViewModel.currentIndex = index
-                                                recordingViewModel.highlightSentence(at: index)
                                             }
                                         }
                                     
