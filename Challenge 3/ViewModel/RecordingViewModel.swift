@@ -13,7 +13,15 @@ class RecordingViewModel {
     var koreanCountStrings: [String] = ["첫", "두", "세", "네", "다섯", "여섯", "일곱", "여덟", "아홉", "열"]
     
     var currentIndex: Int = 0
-    var completedUntil: Int = 0
+    var canMoveTo: Int {
+        var count: Int = 0
+        for i in 0..<sentences.count {
+            if sentences[i].isRecorded {
+                count += 1
+            }
+        }
+        return count
+    }
     var totalCount: Int { sentences.count }
     var currentSentence: RecordableSentence { sentences[currentIndex] }
     var currentKoreanCountString: String { koreanCountStrings[currentIndex] }
@@ -61,7 +69,6 @@ class RecordingViewModel {
     func toNextSentence() {
         print("다음 문장으로 넘어감")
         currentIndex += 1
-        completedUntil += 1
         highlightSentence(at: currentIndex)
         recordPending = false
     }
