@@ -1,0 +1,102 @@
+import SwiftUI
+
+struct SentencesView: View {
+    var recordingViewModel: RecordingViewModel
+    let background = Color("Gray900")
+    
+    var body: some View {
+        ZStack {
+//            background
+//                .ignoresSafeArea(.all)
+            ScrollViewReader { proxy in
+                ScrollView() {
+                    VStack(alignment: .leading) {
+                        Rectangle()
+                            .frame(height: 150)
+                            .foregroundStyle(Color.clear)
+                        
+                        ForEach(0..<recordingViewModel.sentences.count, id: \.self) { index in
+                            VStack(alignment: .leading) {
+                                if index == recordingViewModel.sentences.count - 1 {
+                                    Text("마지막 문장")
+                                        .font(recordingViewModel.sentences[index].isHighlighted ? .pretendardSemiBold16 : .pretendardSemiBold14)
+                                        .tracking(-0.02)
+                                        .frame(height: recordingViewModel.sentences[index].isHighlighted ? 26 : 22)
+                                        .foregroundStyle(recordingViewModel.sentences[index].isHighlighted ? .main500 : .gray600)
+                                        .padding(.bottom, 6)
+                                } else {
+                                    Text("\(recordingViewModel.koreanCountStrings[index]) 번째 문장")
+                                        .font(recordingViewModel.sentences[index].isHighlighted ? .pretendardSemiBold16 : .pretendardSemiBold14)
+                                        .tracking(-0.02)
+                                        .frame(height: recordingViewModel.sentences[index].isHighlighted ? 26 : 22)
+                                        .foregroundStyle(recordingViewModel.sentences[index].isHighlighted ? .main500 : .gray600)
+                                        .padding(.bottom, 6)
+                                }
+                                
+                                HStack(alignment: .bottom) {
+                                    Text("\(recordingViewModel.sentences[index].sentence)")
+                                        .font(recordingViewModel.sentences[index].isHighlighted ? .pretendardBold28 : .pretendardBold24)
+                                        .tracking(-0.02)
+                                        .multilineTextAlignment(.leading)
+                                        .lineSpacing(recordingViewModel.sentences[index].isHighlighted ? 28 * 1.6 - 28 : 24 * 1.6 - 24)
+                                        .foregroundStyle(recordingViewModel.sentences[index].isHighlighted ? .gray50 : .gray600)
+                                        .padding(.bottom, 30)
+                                        .id(index)
+                                        .onTapGesture {
+                                            withAnimation {
+                                                proxy.scrollTo(index, anchor: .center)
+                                            }
+                                            recordingViewModel.currentIndex = index
+                                            recordingViewModel.highlightSentence(at: index)
+                                        }
+                                    
+                                    Spacer()
+                                    
+                                    if (recordingViewModel.sentences[index].isRecorded) {
+                                        Image("Check")
+                                            .resizable()
+                                            .frame(width: recordingViewModel.sentences[index].isHighlighted ? 24.38 : 22.76, height: recordingViewModel.sentences[index].isHighlighted ? 17.82 : 16.63)
+                                            .foregroundStyle(recordingViewModel.sentences[index].isHighlighted ? Color("Main500") : Color("Gray600"))
+                                            .padding(.bottom, 40)
+                                    }
+                                }
+                            }
+                        }
+                        
+                        Rectangle()
+                            .frame(height: 150)
+                            .foregroundStyle(Color.clear)
+                    }
+                    .frame(width: 362)
+                }
+                .onAppear {
+                    let lastIndex = recordingViewModel.sentences.count - 1
+                    guard lastIndex >= 0 else { return }
+                    
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+                        proxy.scrollTo(lastIndex, anchor: .center)
+                        
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+                            withAnimation(.easeInOut(duration: 1.5)) {
+                                proxy.scrollTo(0, anchor: .center)
+                            }
+                            
+                            DispatchQueue.main.asyncAfter(deadline: .now() + 1.6) {
+                                recordingViewModel.sentences[0].isHighlighted = true
+                            }
+                        }
+                    }
+                }
+                .onChange(of: recordingViewModel.currentIndex) {
+                    withAnimation {
+                        proxy.scrollTo(recordingViewModel.currentIndex, anchor: .center)
+                    }
+                }
+            }
+        }
+    }
+}
+
+#Preview {
+    SentencesView(recordingViewModel: RecordingViewModel())
+}
