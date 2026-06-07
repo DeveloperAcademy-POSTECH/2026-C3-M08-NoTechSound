@@ -32,17 +32,15 @@ class RecordingViewModel {
     var isPlaying: Bool = false
     
     enum IndicatorStatus {
-        case current, completed, pending
+        case recording, completed, pending
     }
     
     func getStatus(at index: Int) -> IndicatorStatus {
-        if isRecorded {
+        if recordStarted {
+            return .recording
+        } else if isRecorded {
             return .completed
-        }
-        else if !isRecorded && index == currentIndex {
-            return .current
-        }
-        else {
+        } else {
             return .pending
         }
     }
@@ -70,7 +68,7 @@ class RecordingViewModel {
         print("다음 문장으로 넘어감")
         currentIndex += 1
         highlightSentence(at: currentIndex)
-        recordPending = false
+        recordPending = sentences[currentIndex].isRecorded
     }
     
     func toPreviousSentence() {
