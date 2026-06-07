@@ -21,7 +21,7 @@ struct RecordingView: View {
                         Image("XIcon")
                             .foregroundColor(Color("Gray300"))
                             .padding(.trailing, 20)
-                            .padding(.bottom, 20)
+                            .padding(.vertical, 20)
                     }
                 }
                 
@@ -169,7 +169,7 @@ struct RecordingView: View {
                             .foregroundStyle(Color("Gray200"))
                             .padding(.bottom, 30)
                         
-                        HStack {
+                        HStack(spacing: 0) {
                             ButtonComponent(width: 118, height: 56, cornerRadius: 16, priority: .secondary, status: .active, label: "다시 녹음") {
                                 recordingViewModel.reRecord()
                             }
@@ -185,7 +185,7 @@ struct RecordingView: View {
                                 }
                             }
                         }
-                        .padding(.bottom, 60)
+                        .padding(.bottom, 71)
                     }
                 }
             }
