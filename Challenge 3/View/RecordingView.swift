@@ -25,20 +25,69 @@ struct RecordingView: View {
                     }
                 }
                 
-                SentencesView(recordingViewModel: recordingViewModel)
-                    .frame(width: 362, height: 394)
-                    .padding(.bottom, 83)
+                ZStack {
+                    SentencesView(recordingViewModel: recordingViewModel)
+                        .frame(width: 362, height: 394)
+                        .padding(.bottom, 83)
+                    
+                    if recordingViewModel.recordStarted {
+                        VStack {
+                            Rectangle()
+                                .foregroundColor(.clear)
+                                .frame(width: 362, height: 140)
+                                .background(
+                                    LinearGradient(
+                                        stops: [
+                                            Gradient.Stop(color: .gradientBlack, location: 0),
+                                            Gradient.Stop(color: .gradientBlack.opacity(0), location: 1)
+                                        ],
+                                        startPoint: UnitPoint(x: 0.44, y: 0),
+                                        endPoint: UnitPoint(x: 0.44, y: 1)
+                                    )
+                                )
+                            
+                            Spacer()
+                            
+                            Rectangle()
+                                .foregroundColor(.clear)
+                                .frame(width: 362, height: 140)
+                                .background(
+                                    LinearGradient(
+                                        stops: [
+                                            Gradient.Stop(color: .gradientBlack, location: 0),
+                                            Gradient.Stop(color: .gradientBlack.opacity(0), location: 1)
+                                        ],
+                                        startPoint: UnitPoint(x: 0.44, y: 1),
+                                        endPoint: UnitPoint(x: 0.44, y: 0)
+                                    )
+                                )
+                        }
+                        .frame(width: 362, height: 394)
+                        .padding(.bottom, 83)
+                    }
+                }
                 
                 if (!recordingViewModel.recordStarted && !recordingViewModel.recordPending) {
                     VStack(spacing: 0) {
-                        Text("녹음 버튼을 누르고\n문장을 따라 읽어주세요.")
-                            .frame(height: 52)
-                            .font(.pretendardMedium16)
-                            .tracking(-0.02)
-                            .multilineTextAlignment(.center)
-                            .lineSpacing(16 * 1.6 - 16)
-                            .foregroundStyle(Color("Gray200"))
-                            .padding(.bottom, 62)
+                        if (recordingViewModel.isLastSentence) {
+                            Text("녹음 버튼을 누르고\n마지막 문장을 따라 읽어주세요.")
+                                .frame(height: 52)
+                                .font(.pretendardMedium16)
+                                .tracking(-0.02)
+                                .multilineTextAlignment(.center)
+                                .lineSpacing(16 * 1.6 - 16)
+                                .foregroundStyle(Color("Gray200"))
+                                .padding(.bottom, 62)
+                        } else {
+                            Text("녹음 버튼을 누르고\n\(recordingViewModel.koreanCountStrings[recordingViewModel.currentIndex]) 번째 문장을 따라 읽어주세요.")
+                                .frame(height: 52)
+                                .font(.pretendardMedium16)
+                                .tracking(-0.02)
+                                .multilineTextAlignment(.center)
+                                .lineSpacing(16 * 1.6 - 16)
+                                .foregroundStyle(Color("Gray200"))
+                                .padding(.bottom, 62)
+                        }
                         
                         Spacer()
                         
