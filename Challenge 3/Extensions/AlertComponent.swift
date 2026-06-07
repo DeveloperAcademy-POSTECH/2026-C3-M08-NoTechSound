@@ -34,13 +34,13 @@ public struct AlertComponent: View {
                     .foregroundStyle(Color("Gray300"))
                     .padding(.bottom, 30)
                 
-                ButtonComponent(width: 278, priority: .primary, status: .active, label: primaryLabel, action: primaryAction)
+                ButtonComponent(width: 278, height: 56, cornerRadius: 16, priority: .primary, status: .active, label: primaryLabel, action: primaryAction)
                     .padding(.bottom, 16)
                 
                 if hasTextButton {
-                    ButtonComponent(width: 278, priority: .text, status: .active, label: secondaryLabel, action: secondaryAction)
+                    ButtonComponent(width: 278, height: 23, cornerRadius: 16, priority: .text, status: .active, label: secondaryLabel, action: secondaryAction)
                 } else {
-                    ButtonComponent(width: 278, priority: .secondary, status: .active, label: secondaryLabel, action: secondaryAction)
+                    ButtonComponent(width: 278, height: 56, cornerRadius: 16, priority: .secondary, status: .active, label: secondaryLabel, action: secondaryAction)
                 }
             }
             .padding(33)
