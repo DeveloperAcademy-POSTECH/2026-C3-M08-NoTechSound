@@ -2,6 +2,9 @@ import Foundation
 import SwiftUI
 
 extension Font {
+    static let pretendardBold28: Font = .custom("Pretendard-Bold", size: 28)
+    static let pretendardBold26: Font = .custom("Pretendard-Bold", size: 26)
+    
     static let pretendardBold24: Font = .custom("Pretendard-Bold", size: 24)
     static let pretendardSemiBold24: Font = .custom("Pretendard-SemiBold", size: 24)
     static let pretendardMedium24: Font = .custom("Pretendard-Medium", size: 24)
