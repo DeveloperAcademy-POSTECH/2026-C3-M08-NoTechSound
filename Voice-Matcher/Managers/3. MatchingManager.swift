@@ -42,27 +42,29 @@ class MatchingManager {
     // MARK: - Public Methods
     
     /// 인식된 텍스트와 targetWords를 앞에서부터 순서대로 매칭
-    /// 띄어쓰기 오류를 허용하기 위해 공백 제거 후 비교 :: 산 토끼 = 산토끼
+
     func checkMatching(recognizedText: String) -> Int {
+        
+        // 내가 말한 텍스트 → 공백 제거 (음성인식이 띄어쓰기를 틀릴 수 있어서)
         let cleanedRecognized = recognizedText
             .replacingOccurrences(of: " ", with: "")
             .replacingOccurrences(of: "\n", with: "")
-        
+
+        // 목표 단어 → 공백 제거 (targetStages에 혹시 공백이 섞여 있을 수 있어서)
         let currentStageWords = targetStages[currentStageIndex]
-        var cumulativeTarget = ""
+        var accumulatedText = ""
         var matchedIndex = -1
         
         for (index, word) in currentStageWords.enumerated() {
             let cleanedWord = word.replacingOccurrences(of: " ", with: "")
-            cumulativeTarget += cleanedWord
+            accumulatedText += cleanedWord
             
-            if cleanedRecognized.contains(cumulativeTarget) {
+            if cleanedRecognized.contains(accumulatedText) {
                 matchedIndex = index
             } else {
                 break
             }
         }
-        
         return matchedIndex
     }
     
@@ -70,11 +72,6 @@ class MatchingManager {
     func goToNextStage() {
         guard !isLastStage else { return }
         currentStageIndex += 1
-        currentIndex = -1
-    }
-    
-    /// 현재 단계 초기화
-    func resetCurrentStage() {
         currentIndex = -1
     }
 }

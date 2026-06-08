@@ -19,7 +19,7 @@ struct WaveformView: View {
         HStack(alignment: .center, spacing: 3) {
             ForEach(samples.indices, id: \.self) { index in
                 RoundedRectangle(cornerRadius: 2)
-                    .fill(isActive ? Color.blue : Color.gray.opacity(0.3))
+                    .fill(isActive ? Color.green : Color.gray.opacity(0.3))
                     .frame(
                         width: 4,
                         height: max(3, CGFloat(samples[index]) * barHeight * 30)
