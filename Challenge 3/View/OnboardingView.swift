@@ -19,7 +19,7 @@ struct OnboardingView: View {
                         imageString: "Onboarding1",
                         title: "내 목소리,\n어떤 가수랑 닮았을까?",
                         description: "가까운 아티스트 무드와 추천곡을 찾아드려요.",
-                        button: ButtonComponent(width: 370, priority: .primary, status: .active, label: "다음", action: {
+                        button: ButtonComponent(width: 370, height: 58, cornerRadius: 16, priority: .primary, status: .active, label: "다음", action: {
                             selectedPage += 1
                         })
                     )
@@ -29,7 +29,7 @@ struct OnboardingView: View {
                         imageString: "Onboarding2",
                         title: "문장을 따라 읽으면\n목소리 톤을 분석해요",
                         description: "위아래로 넘겨 녹음한 문장을 확인할 수 있어요.",
-                        button: ButtonComponent(width: 370, priority: .primary, status: .active, label: "다음", action: {
+                        button: ButtonComponent(width: 370, height: 58, cornerRadius: 16, priority: .primary, status: .active, label: "다음", action: {
                             selectedPage += 1
                         })
                     )
@@ -39,7 +39,7 @@ struct OnboardingView: View {
                         imageString: "Onboarding3",
                         title: "녹음 후에 목소리 톤을 분석해요",
                         description: "목소리 분석이 끝나면\n나만의 보이스 리캡을 보여드려요.",
-                        button: ButtonComponent(width: 370, priority: .primary, status: .active, label: "다음", action: {
+                        button: ButtonComponent(width: 370, height: 58, cornerRadius: 16, priority: .primary, status: .active, label: "다음", action: {
                             selectedPage += 1
                         })
                     )
