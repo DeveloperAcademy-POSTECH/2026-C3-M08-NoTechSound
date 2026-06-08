@@ -2,8 +2,9 @@ import SwiftUI
 
 struct MainView: View {
     let background = Color("Gray900")
+    @State private var showAlert: Bool = false
     @State private var showRecordingView = false
-    
+
     var body: some View {
         ZStack {
             background
@@ -33,10 +34,14 @@ struct MainView: View {
                 
                 Spacer()
                 
-                ButtonComponent(width: 370, priority: .primary, status: .active, label: "녹음 시작하기") {
-                    showRecordingView = true
+                ButtonComponent(width: 370, height: 56, cornerRadius: 16, priority: .primary, status: .active, label: "녹음 시작하기") {
+                    showAlert = true
                 }
                 .padding(.bottom, 30)
+            }
+            
+            if showAlert {
+                RecordingStartAlertView(isPresented: $showAlert, showRecordingView: $showRecordingView)
             }
         }
         .fullScreenCover(isPresented: $showRecordingView, onDismiss: { showRecordingView = false }) {

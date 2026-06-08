@@ -2,245 +2,203 @@ import SwiftUI
 
 struct RecordingView: View {
     @State var recordingViewModel = RecordingViewModel()
+    @State private var showAlert: Bool = false
+    
     @Environment(\.dismiss) var dismiss
+    
     let background = Color("Gray900")
     
     var body: some View {
         ZStack {
             background
-                .ignoresSafeArea(edges: .all)
+                .ignoresSafeArea(.all)
             
             VStack(spacing: 0) {
                 HStack {
                     Spacer()
                     
-                    Button(action: { dismiss() }) { // 경고창 띄우고 dismiss() 호출하기
+                    Button(action: { showAlert = true }) {
                         Image("XIcon")
+                            .foregroundColor(Color("Gray300"))
                             .padding(.trailing, 20)
+                            .padding(.vertical, 20)
                     }
                 }
                 
-//                IndicatorView(recordingViewModel: recordingViewModel)
-//                    .padding(.bottom, 42)
-                
                 ZStack {
-                    Rectangle()
-                        .frame(width: 96, height: 32)
-                        .cornerRadius(50)
-                        .foregroundStyle(Color("Gray800"))
+                    SentencesView(recordingViewModel: recordingViewModel)
+                        .frame(width: 362, height: 394)
+                        .padding(.bottom, 83)
                     
-                    if recordingViewModel.isLastSentence {
-                        Text("마지막 문장")
-                            .font(.pretendardMedium14)
-                            .tracking(-0.02)
-                            .foregroundStyle(Color("Gray200"))
-                    } else {
-                        Text("\(recordingViewModel.currentKoreanCountString) 번째 문장")
-                            .font(.pretendardMedium14)
-                            .tracking(-0.02)
-                            .foregroundStyle(Color("Gray200"))
+                    if recordingViewModel.recordStarted {
+                        VStack {
+                            Rectangle()
+                                .foregroundColor(.clear)
+                                .frame(width: 362, height: 140)
+                                .background(
+                                    LinearGradient(
+                                        stops: [
+                                            Gradient.Stop(color: .gradientBlack, location: 0),
+                                            Gradient.Stop(color: .gradientBlack.opacity(0), location: 1)
+                                        ],
+                                        startPoint: UnitPoint(x: 0.44, y: 0),
+                                        endPoint: UnitPoint(x: 0.44, y: 1)
+                                    )
+                                )
+                            
+                            Spacer()
+                            
+                            Rectangle()
+                                .foregroundColor(.clear)
+                                .frame(width: 362, height: 140)
+                                .background(
+                                    LinearGradient(
+                                        stops: [
+                                            Gradient.Stop(color: .gradientBlack, location: 0),
+                                            Gradient.Stop(color: .gradientBlack.opacity(0), location: 1)
+                                        ],
+                                        startPoint: UnitPoint(x: 0.44, y: 1),
+                                        endPoint: UnitPoint(x: 0.44, y: 0)
+                                    )
+                                )
+                        }
+                        .frame(width: 362, height: 394)
+                        .padding(.bottom, 83)
                     }
                 }
-                .padding(.bottom, 16)
                 
-                ZStack {
-                    Rectangle()
-                        .frame(width: 370, height: 170)
-                        .cornerRadius(16)
-                        .foregroundStyle(Color("Gray800"))
-                    
-                    Text("\(recordingViewModel.currentSentence.sentence)")
-                        .frame(width: 300, height: 150)
-                        .font(.pretendardBold22)
-                        .tracking(-0.02)
-                        .lineSpacing(22 * 1.6 - 22)
-                        .multilineTextAlignment(.center)
-                        .foregroundStyle(Color("Gray50"))
-                }
-                .padding(.bottom, 39)
-                
-                // 녹음이 시작되지 않고, 현재 문장이 완료되지 않은 경우
-                if (!recordingViewModel.recordStarted && !recordingViewModel.currentSentence.isRecorded) {
+                if (!recordingViewModel.recordStarted && !recordingViewModel.recordPending) {
                     VStack(spacing: 0) {
-                        Text("녹음 버튼을 누르고\n위 문장을 따라 읽어주세요.")
-                            .font(.pretendardMedium16)
-                            .foregroundStyle(Color("Gray500"))
-                            .tracking(-0.02)
-                            .multilineTextAlignment(.center)
-                            .padding(.bottom, 42)
-                        
-                        Button(action: {
-                            recordingViewModel.startRecording()
-                        },
-                               label: {
-                            Text("􀀁 녹음하기")
-                                .font(.pretendardSemiBold16)
-                                .foregroundStyle(Color("Gray900"))
+                        if (recordingViewModel.isLastSentence) {
+                            Text("녹음 버튼을 누르고\n마지막 문장을 따라 읽어주세요.")
+                                .frame(height: 52)
+                                .font(.pretendardMedium16)
                                 .tracking(-0.02)
-                                .frame(width: 180, height: 56)
-                                .background(Color("Main500"))
-                                .clipShape(.rect(cornerRadius: 150))
-                        })
+                                .multilineTextAlignment(.center)
+                                .lineSpacing(16 * 1.6 - 16)
+                                .foregroundStyle(Color("Gray200"))
+                                .padding(.bottom, 62)
+                        } else {
+                            Text("녹음 버튼을 누르고\n\(recordingViewModel.koreanCountStrings[recordingViewModel.currentIndex]) 번째 문장을 따라 읽어주세요.")
+                                .frame(height: 52)
+                                .font(.pretendardMedium16)
+                                .tracking(-0.02)
+                                .multilineTextAlignment(.center)
+                                .lineSpacing(16 * 1.6 - 16)
+                                .foregroundStyle(Color("Gray200"))
+                                .padding(.bottom, 62)
+                        }
+                        
+                        Spacer()
+                        
+                        ButtonComponent(width: 160, height: 58, cornerRadius: 150, priority: .primary, status: .active, label: "녹음하기", iconName: "Rec", iconWidth: 11, iconHeight: 11, iconColor: .gray800) {
+                            recordingViewModel.startRecording()
+                        }
+                        .padding(.bottom, 120)
                     }
                 }
                 
-                // 녹음이 시작된 경우 (녹음 중)
                 if (recordingViewModel.recordStarted) {
                     VStack(spacing: 0) {
-                        Rectangle()
-                            .frame(width: 301, height: 62)
-                            .padding(.bottom, 30)
+                        ZStack {
+                            Rectangle()
+                                .frame(width: 301, height: 52)
+                                .padding(.bottom, 62)
+                            
+                            Text("추후 Waveform이 들어갈 자리입니다.")
+                                .font(.pretendardMedium16)
+                                .tracking(-0.02)
+                                .foregroundStyle(Color.gray50)
+                                .offset(y: -30)
+                        }
+                        
+                        Spacer()
                         
                         Button(action: {
                             recordingViewModel.stopRecording()
                         },
                                label: {
-                            Text("􀛷 녹음 종료")
-                                .font(.pretendardSemiBold16)
-                                .foregroundStyle(Color("Main500"))
-                                .tracking(-0.02)
-                                .frame(width: 180, height: 56)
-                                .background(Color("Main500").opacity(0.05))
-                                .clipShape(.rect(cornerRadius: 150))
-                                .background(
-                                    RoundedRectangle(cornerRadius: 150)
-                                        .fill(Color.clear)
-                                        .stroke(Color("Main500"), lineWidth: 1)
-                                )
-                        })
-                    }
-                }
-                
-                // 녹음이 완료된 경우 (녹음이 시작되지 않고, 현재 문장이 완료된 경우)
-                if (!recordingViewModel.recordStarted && recordingViewModel.currentSentence.isRecorded) {
-                    VStack(spacing: 0) {
-                        Rectangle()
-                            .frame(width: 301, height: 62)
-                            .padding(.bottom, 30)
-                        
-                        HStack {
-                            Button(action: {
-                                // 녹음 재생
-                            },
-                                   label: {
-                                // 재생 중일 때는 일시정지 텍스트 􀊆
-                                Text("􀊄 다시 듣기")
+                            HStack(spacing: 13.5) {
+                                Image("Stop")
+                                    .resizable()
+                                    .frame(width: 10, height: 10)
+                                    .foregroundStyle(Color("Main500"))
+                                
+                                Text("녹음 종료")
                                     .font(.pretendardSemiBold16)
                                     .foregroundStyle(Color("Main500"))
                                     .tracking(-0.02)
-                                    .frame(width: 180, height: 56)
-                                    .background(Color("Main500").opacity(0.05))
-                                    .clipShape(.rect(cornerRadius: 150))
-                                    .background(
-                                        RoundedRectangle(cornerRadius: 150)
-                                            .fill(Color.clear)
-                                            .stroke(Color("Main500"), lineWidth: 1)
-                                    )
-                            })
-                            
-                            Button(action: {
-                                recordingViewModel.reRecord()
-                            },
-                                   label: {
-                                Text("􀅈 다시 녹음")
-                                    .font(.pretendardSemiBold16)
-                                    .foregroundStyle(Color("Gray200"))
-                                    .tracking(-0.02)
-                                    .frame(width: 180, height: 56)
-                                    .background(Color("Gray700"))
-                                    .clipShape(.rect(cornerRadius: 150))
-                            })
+                            }
+                            .frame(width: 160, height: 58)
+                            .background(Color("Opacity5"))
+                            .clipShape(.rect(cornerRadius: 150))
+                            .shadow(color: Color("Main500").opacity(0.3), radius:7, x: 0, y: 0)
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 150)
+                                    .inset(by: 1)
+                                    .stroke(Color.main500, lineWidth: 2)
+                            )
+                            .shadow(color: Color("Main500").opacity(0.3), radius: 10, x: 0, y: 0)
                         }
-                        
+                        )
+                        .padding(.bottom, 120)
                     }
                 }
                 
-                Spacer()
-                
-                // 마지막 문장이 아니고 녹음이 완료되지 않은 경우
-                if (!recordingViewModel.isLastSentence && !recordingViewModel.isRecorded) {
-                    Button(action: {
-                        recordingViewModel.toNextSentence()
-                    },
-                           label: {
-                        Text("다음")
-                            .font(.pretendardSemiBold18)
-                            .foregroundStyle(Color("Gray500"))
+                if (recordingViewModel.recordPending) {
+                    VStack(spacing: 0) {
+                        ZStack {
+                            Rectangle()
+                                .frame(width: 362, height: 52)
+                                .padding(.bottom, 62)
+                            
+                            Text("추후 Audio Player가 들어갈 자리입니다.")
+                                .font(.pretendardMedium16)
+                                .tracking(-0.02)
+                                .foregroundStyle(Color.gray50)
+                                .offset(y: -30)
+                        }
+//                        .padding(.bottom, 120)
+                        
+                        Spacer()
+                        
+                        Text("목소리가 잘 담겼는지 들어보세요.")
+                            .font(.pretendardMedium16)
+                            .frame(height: 21)
                             .tracking(-0.02)
-                            .frame(width: 370, height: 56)
-                            .background(Color("Gray700"))
-                            .clipShape(.rect(cornerRadius: 16))
-                    })
-                    .padding(.top, 18)
-                    .disabled(!recordingViewModel.isRecorded)
+                            .foregroundStyle(Color("Gray200"))
+                            .padding(.bottom, 30)
+                        
+                        HStack(spacing: 0) {
+                            ButtonComponent(width: 118, height: 56, cornerRadius: 16, priority: .secondary, status: .active, label: "다시 녹음") {
+                                recordingViewModel.reRecord()
+                            }
+                            .padding(.trailing, 16)
+                            
+                            if (recordingViewModel.isLastSentence) {
+                                ButtonComponent(width: 228, height: 56, cornerRadius: 16, priority: .primary, status: .active, label: "분석하기") {
+                                    recordingViewModel.analyze()
+                                }
+                            } else {
+                                ButtonComponent(width: 228, height: 56, cornerRadius: 16, priority: .primary, status: .active, label: "다음 문장") {
+                                    recordingViewModel.toNextSentence()
+                                }
+                            }
+                        }
+                        .padding(.bottom, 71)
+                    }
                 }
-                
-                // 마지막 문장이 아니고 녹음이 완료된 경우
-                if (!recordingViewModel.isLastSentence && recordingViewModel.isRecorded) {
-                    Text("한 번 들어보시는걸 추천해요")
-                        .font(.custom("Pretendard-Medium", size: 17))
-                        .tracking(-0.02)
-                        .foregroundStyle(Color("Gray400"))
-                    
-                    Button(action: {
-                        recordingViewModel.toNextSentence()
-                    },
-                           label: {
-                        Text("다음")
-                            .font(.pretendardSemiBold18)
-                            .foregroundStyle(Color("Gray700"))
-                            .tracking(-0.02)
-                            .frame(width: 370, height: 56)
-                            .background(Color("Main500"))
-                            .clipShape(.rect(cornerRadius: 16))
+            }
+            
+            if showAlert {
+                RecordingEndAlertView(
+                    isPresented: $showAlert,
+                    onDismissParent: {
+                        dismiss()
                     })
-                    .padding(.top, 18)
-                }
-                
-                // 마지막 문장이고 녹음이 완료되지 않은 경우
-                if (recordingViewModel.isLastSentence && !recordingViewModel.isRecorded) {
-                    Button(action: {
-                        recordingViewModel.analyze()
-                    },
-                           label: {
-                        Text("목소리 분석하기")
-                            .font(.pretendardSemiBold18)
-                            .foregroundStyle(Color("Gray500"))
-                            .tracking(-0.02)
-                            .frame(width: 370, height: 56)
-                            .background(Color("Gray700"))
-                            .clipShape(.rect(cornerRadius: 16))
-                    })
-                    .padding(.top, 18)
-                    .disabled(!recordingViewModel.isRecorded)
-                }
-                
-                // 마지막 문장이고 녹음이 완료된 경우
-                if (recordingViewModel.isLastSentence && recordingViewModel.isRecorded) {
-                    Text("한 번 들어보시는걸 추천해요")
-                        .font(.custom("Pretendard-Medium", size: 17))
-                        .tracking(-0.02)
-                        .foregroundStyle(Color("Gray400"))
-                    
-                    Button(action: {
-                        recordingViewModel.analyze()
-                    },
-                           label: {
-                        Text("목소리 분석하기")
-                            .font(.pretendardSemiBold18)
-                            .foregroundStyle(Color("Gray700"))
-                            .tracking(-0.02)
-                            .frame(width: 370, height: 56)
-                            .background(Color("Main500"))
-                            .clipShape(.rect(cornerRadius: 16))
-                    })
-                    .padding(.top, 18)
-                }
-                
-                
+//                .zIndex(1)
             }
         }
-        
     }
 }
 

@@ -14,9 +14,17 @@ struct ButtonComponent: View {
     }
     
     var width: CGFloat
+    var height: CGFloat
+    var cornerRadius: CGFloat
     var priority: Priority
     var status: Status
     var label: String
+    
+    var iconName: String? = nil
+    var iconWidth: CGFloat = 20
+    var iconHeight: CGFloat = 20
+    var iconColor: Color = .main500
+    
     var action: () -> Void
     
     var body: some View {
@@ -49,15 +57,24 @@ struct ButtonComponent: View {
                 .gray600
         }
         
-        Button(action:
-                action) {
-            Text(label)
-                .frame(width: width, height: 56)
-                .font(.pretendardSemiBold16)
-                .tracking(-0.2)
-                .background(backgroundColor)
-                .foregroundStyle(textColor)
-                .cornerRadius(16)
+        Button(action:action) {
+            HStack {
+                if let iconName = iconName {
+                    Image(iconName)
+                        .resizable()
+                        .renderingMode(.template)
+                        .frame(width: iconWidth, height: iconHeight)
+                        .foregroundColor(iconColor)
+                }
+                
+                Text(label)
+                    .font(.pretendardSemiBold16)
+                    .tracking(-0.2)
+                    .foregroundStyle(textColor)
+            }
+            .frame(width: width, height: height)
+            .background(backgroundColor)
+            .clipShape(.rect(cornerRadius: cornerRadius))
         }
         .disabled(status == .disabled)
     }
