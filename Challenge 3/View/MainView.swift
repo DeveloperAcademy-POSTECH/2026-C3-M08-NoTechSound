@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct MainView: View {
+    @AppStorage("isFirstLaunch") var isFirstLaunch: Bool = true
+    
     let background = Color("Gray900")
     @State private var showRecordingView = false
     
@@ -38,6 +40,9 @@ struct MainView: View {
                 }
                 .padding(.bottom, 30)
             }
+        }
+        .fullScreenCover(isPresented: $isFirstLaunch) {
+            OnboardingView(isFirstLaunch: $isFirstLaunch)
         }
         .fullScreenCover(isPresented: $showRecordingView, onDismiss: { showRecordingView = false }) {
             RecordingView()
