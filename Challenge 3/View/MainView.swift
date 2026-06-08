@@ -5,7 +5,8 @@ struct MainView: View {
     
     let background = Color("Gray900")
     @State private var showAlert: Bool = false
-    @State private var showRecordingView = false
+    @State private var showRecordingView: Bool = false
+    @State private var showSplash: Bool = true
 
     var body: some View {
         ZStack {
@@ -41,6 +42,22 @@ struct MainView: View {
                 }
                 .padding(.bottom, 30)
             }
+            .fullScreenCover(isPresented: $showRecordingView, onDismiss: { showRecordingView = false }) {
+                RecordingView()
+            }
+            
+            if showSplash {
+                SplashView()
+                    .zIndex(1)
+                    .transition(.opacity)
+                    .onAppear {
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+                            withAnimation(.easeInOut(duration: 0.3)) {
+                                showSplash = false
+                            }
+                        }
+                    }
+            }
             
             if showAlert {
                 RecordingStartAlertView(isPresented: $showAlert, showRecordingView: $showRecordingView)
@@ -48,9 +65,6 @@ struct MainView: View {
         }
         .fullScreenCover(isPresented: $isFirstLaunch) {
             OnboardingView(isFirstLaunch: $isFirstLaunch)
-        }
-        .fullScreenCover(isPresented: $showRecordingView, onDismiss: { showRecordingView = false }) {
-            RecordingView()
         }
     }
 }
