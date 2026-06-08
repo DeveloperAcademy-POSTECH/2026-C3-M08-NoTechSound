@@ -21,7 +21,7 @@ struct RecordingView: View {
                         Image("XIcon")
                             .foregroundColor(Color("Gray300"))
                             .padding(.trailing, 20)
-                            .padding(.vertical, 20)
+                            .padding(.top, 50)
                     }
                 }
                 
