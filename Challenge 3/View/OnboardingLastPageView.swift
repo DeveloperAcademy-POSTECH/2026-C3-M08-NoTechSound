@@ -33,7 +33,7 @@ struct OnboardingLastPageView: View {
                 .frame(height: 510)
                 .padding(.bottom, 130)
                                 
-                ButtonComponent(width: 370, priority: .primary, status: .active, label: "앱 사용하기") {
+                ButtonComponent(width: 370, height: 58, cornerRadius: 16, priority: .primary, status: .active, label: "앱 사용하기") {
                     isFirstLaunch.toggle()
                 }
                 .padding(.bottom, 30)
