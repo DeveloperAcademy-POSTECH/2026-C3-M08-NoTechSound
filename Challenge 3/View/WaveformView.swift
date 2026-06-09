@@ -1,5 +1,5 @@
 //
-//  5. WaveformView.swift
+//  WaveformView.swift
 //  Voice-Matcher
 //
 //  Created by Jess on 6/4/26.
@@ -19,7 +19,7 @@ struct WaveformView: View {
         HStack(alignment: .center, spacing: 3) {
             ForEach(samples.indices, id: \.self) { index in
                 RoundedRectangle(cornerRadius: 2)
-                    .fill(isActive ? Color.green : Color.gray.opacity(0.3))
+                    .fill(isActive ? Color("Main500") : Color.white.opacity(0.6))
                     .frame(
                         width: 4,
                         height: max(3, CGFloat(samples[index]) * 30 * barHeight)
@@ -32,9 +32,6 @@ struct WaveformView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .frame(height: barHeight)
-        .padding(.horizontal)
-        .background(Color(.systemGray6))
-        .cornerRadius(12)
         .padding(.horizontal)
     }
 }
