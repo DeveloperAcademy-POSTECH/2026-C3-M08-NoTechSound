@@ -48,7 +48,7 @@ struct AudioPlayerView: View {
                     
                     RoundedRectangle(cornerRadius: 2)
                         .fill(Color("Main500"))
-                        .frame(width: geometry.size.width * progress, height: 3)
+                        .frame(width: min(geometry.size.width * progress, geometry.size.width), height: 3)
                 }
                 .frame(maxHeight: .infinity)
             }
