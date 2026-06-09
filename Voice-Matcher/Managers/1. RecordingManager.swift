@@ -36,69 +36,6 @@ class RecordingManager {
     init() {
         speechRecognizer = SFSpeechRecognizer(locale: Locale(identifier: "ko-KR"))
     }
-    
-    // MARK: - Public Methods
-    
-    /// 권한 확인 후 녹음 시작
-    func startRecording(for stageIndex: Int) {
-        requestPermissions { [weak self] granted in
-            guard let self = self else { return }
-            if granted {
-                Task { @MainActor in
-                    do {
-                        try self.startSpeechRecognition(for: stageIndex)
-                    } catch {
-                        self.errorMessage = "음성 인식 시작 실패: \(error.localizedDescription)"
-                    }
-                }
-            } else {
-                Task { @MainActor in
-                    self.errorMessage = "마이크 또는 음성 인식 권한이 없습니다."
-                }
-            }
-        }
-    }
-    
-    /// 녹음 종료
-    func stopRecording(for stageIndex: Int) {
-        guard isRecording else { return }
-        
-        audioEngine.stop()
-        audioEngine.inputNode.removeTap(onBus: 0)
-        recognitionRequest?.endAudio()
-        recognitionTask?.cancel()
-        recognitionRequest = nil
-        recognitionTask = nil
-        
-        if let audioFile = audioFile {
-            recordingURLs[stageIndex] = audioFile.url
-            print("저장완료: \(audioFile.url.lastPathComponent)")
-        }
-        audioFile = nil
-        
-        isRecording = false
-        isStageRecorded = true
-    }
-    
-    /// 특정 단계 녹음 존재 여부 확인
-    func hasRecording(for stageIndex: Int) -> Bool {
-        return recordingURLs[stageIndex] != nil
-    }
-    
-    /// 모든 녹음 파일 URL 반환 (ML 전달용)
-    func allRecordingURLs() -> [Int: URL] {
-        return recordingURLs
-    }
-    
-    /// 녹음 파일 전체 삭제
-    func clearAllRecordings() {
-        for (_, url) in recordingURLs {
-            try? FileManager.default.removeItem(at: url)
-        }
-        recordingURLs.removeAll()
-        print("모든 녹음 파일 삭제 완료")
-    }
-    
     // MARK: - Private Methods
     
     private func requestPermissions(completion: @escaping (Bool) -> Void) {
@@ -191,6 +128,70 @@ class RecordingManager {
         let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
         return docs.appendingPathComponent("stage_\(stageIndex).wav")
     }
+    
+    // MARK: - Public Methods
+    
+    /// 권한 확인 후 녹음 시작
+    func startRecording(for stageIndex: Int) {
+        requestPermissions { [weak self] granted in
+            guard let self = self else { return }
+            if granted {
+                Task { @MainActor in
+                    do {
+                        try self.startSpeechRecognition(for: stageIndex)
+                    } catch {
+                        self.errorMessage = "음성 인식 시작 실패: \(error.localizedDescription)"
+                    }
+                }
+            } else {
+                Task { @MainActor in
+                    self.errorMessage = "마이크 또는 음성 인식 권한이 없습니다."
+                }
+            }
+        }
+    }
+    
+    /// 녹음 종료
+    func stopRecording(for stageIndex: Int) {
+        guard isRecording else { return }
+        
+        audioEngine.stop()
+        audioEngine.inputNode.removeTap(onBus: 0)
+        recognitionRequest?.endAudio()
+        recognitionTask?.cancel()
+        recognitionRequest = nil
+        recognitionTask = nil
+        
+        if let audioFile = audioFile {
+            recordingURLs[stageIndex] = audioFile.url
+            print("저장완료: \(audioFile.url.lastPathComponent)")
+        }
+        audioFile = nil
+        
+        isRecording = false
+        isStageRecorded = true
+    }
+    
+    /// 특정 단계 녹음 존재 여부 확인
+    func hasRecording(for stageIndex: Int) -> Bool {
+        return recordingURLs[stageIndex] != nil
+    }
+    
+    /// 모든 녹음 파일 URL 반환 (ML 전달용)
+    func allRecordingURLs() -> [Int: URL] {
+        return recordingURLs
+    }
+    
+    /// 녹음 파일 전체 삭제
+    func clearAllRecordings() {
+        for (_, url) in recordingURLs {
+            try? FileManager.default.removeItem(at: url)
+        }
+        recordingURLs.removeAll()
+        print("모든 녹음 파일 삭제 완료")
+    }
+    
+ 
     
     // MARK: - Error Types
     enum SpeechError: Error, LocalizedError {
