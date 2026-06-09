@@ -3,6 +3,7 @@ import SwiftUI
 struct RecordingView: View {
     @State var recordingViewModel = RecordingViewModel()
     @State private var showAlert: Bool = false
+    @State private var analysisStarted: Bool = false
     
     @Environment(\.dismiss) var dismiss
     
@@ -178,6 +179,7 @@ struct RecordingView: View {
                             if (recordingViewModel.isLastSentence) {
                                 ButtonComponent(width: 228, height: 56, cornerRadius: 16, priority: .primary, status: .active, label: "분석하기") {
                                     recordingViewModel.analyze()
+                                    analysisStarted = true
                                 }
                             } else {
                                 ButtonComponent(width: 228, height: 56, cornerRadius: 16, priority: .primary, status: .active, label: "다음 문장") {
@@ -197,6 +199,10 @@ struct RecordingView: View {
                         dismiss()
                     })
 //                .zIndex(1)
+            }
+            
+            if analysisStarted {
+                AnalysisView(isPresented: $analysisStarted)
             }
         }
     }

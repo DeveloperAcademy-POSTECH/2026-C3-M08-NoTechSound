@@ -46,6 +46,10 @@ struct MainView: View {
                 RecordingView()
             }
             
+            if isFirstLaunch {
+                OnboardingView(isFirstLaunch: $isFirstLaunch)
+            }
+            
             if showSplash {
                 SplashView()
                     .zIndex(1)
@@ -62,9 +66,6 @@ struct MainView: View {
             if showAlert {
                 RecordingStartAlertView(isPresented: $showAlert, showRecordingView: $showRecordingView)
             }
-        }
-        .fullScreenCover(isPresented: $isFirstLaunch) {
-            OnboardingView(isFirstLaunch: $isFirstLaunch)
         }
     }
 }
