@@ -141,18 +141,12 @@ struct RecordingView: View {
                 
                 if (recordingViewModel.recordPending) {
                     VStack(spacing: 0) {
-                        ZStack {
-                            Rectangle()
-                                .frame(width: 362, height: 52)
-                                .padding(.bottom, 62)
-                            
-                            Text("추후 Audio Player가 들어갈 자리입니다.")
-                                .font(.pretendardMedium16)
-                                .tracking(-0.02)
-                                .foregroundStyle(Color.gray50)
-                                .offset(y: -30)
-                        }
-//                        .padding(.bottom, 120)
+                        AudioPlayerView(
+                            playbackManager: recordingViewModel.speechMatcher.playbackManager,
+                            onPlay: { recordingViewModel.speechMatcher.playCurrentRecording() },
+                            onStop: { recordingViewModel.speechMatcher.stopPlayback() }
+                        )
+                        .padding(.bottom, 62)
                         
                         Spacer()
                         
