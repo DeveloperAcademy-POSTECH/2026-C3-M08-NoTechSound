@@ -54,7 +54,7 @@ struct AudioPlayerView: View {
             }
             .frame(height: 3)
         }
-        .frame(width: 350, height: 52)
+        .frame(width: 330, height: 52)
         .padding(.horizontal, 20)
     }
     }
