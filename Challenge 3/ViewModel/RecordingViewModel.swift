@@ -34,7 +34,7 @@ class RecordingViewModel {
     var recordStarted: Bool = false
     var recordPending: Bool = false
     var isPlaying: Bool = false
-    
+
     
     enum IndicatorStatus {
         case recording, completed, pending
