@@ -1,7 +1,11 @@
 import Observation
+import Foundation
+
 
 @Observable
 class RecordingViewModel {
+    var speechMatcher = SpeechMatcherManager()
+
     var sentences: [RecordableSentence] = [
         RecordableSentence(sentence: "커피를 너무 많이 마셨나봐요\n심장이 막 두근대고"),
         RecordableSentence(sentence: "네가 없는 거리에는\n내가 할 일이 없어서"),
@@ -31,6 +35,7 @@ class RecordingViewModel {
     var recordPending: Bool = false
     var isPlaying: Bool = false
     
+    
     enum IndicatorStatus {
         case recording, completed, pending
     }
@@ -52,23 +57,26 @@ class RecordingViewModel {
     }
     
     func startRecording() {
-        print("녹음 시작")
+        // print("녹음 시작")
         recordStarted = true
         sentences[currentIndex].isHighlighted = true
+        speechMatcher.startRecording()
     }
         
     func stopRecording() {
-        print("녹음 종료됨")
+        // print("녹음 종료됨")
         sentences[currentIndex].isRecorded = true // 문제 없이 녹음이 종료되었을 경우 실행, 그렇지 않은 경우 다른 로직 필요
         recordStarted = false
         recordPending = true
+        speechMatcher.stopRecording()
     }
     
     func toNextSentence() {
-        print("다음 문장으로 넘어감")
+       // print("다음 문장으로 넘어감")
         currentIndex += 1
         highlightSentence(at: currentIndex)
         recordPending = sentences[currentIndex].isRecorded
+        speechMatcher.goToNextStage()
     }
     
     func toPreviousSentence() {
@@ -77,10 +85,11 @@ class RecordingViewModel {
     }
     
     func reRecord() {
-        print("재녹음 시작")
+        // print("재녹음 시작")
         sentences[currentIndex].isRecorded = false
         recordStarted = true
         recordPending = false
+        speechMatcher.startRecording()
     }
     
     func analyze() {}
