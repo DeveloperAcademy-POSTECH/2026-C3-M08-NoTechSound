@@ -92,5 +92,9 @@ class RecordingViewModel {
         speechMatcher.startRecording()
     }
     
-    func analyze() {}
+    func analyze() {
+        let recordingURLs = speechMatcher.allRecordingURLs()
+        print("ML 전달 준비 완료: \(recordingURLs)")
+        // TODO: ML 팀원 코드 연결 예정
+    }
 }
