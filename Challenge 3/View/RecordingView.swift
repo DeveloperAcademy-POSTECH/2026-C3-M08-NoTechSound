@@ -101,16 +101,9 @@ struct RecordingView: View {
                 
                 if (recordingViewModel.recordStarted) {
                     VStack(spacing: 0) {
-                        ZStack {
-                            Rectangle()
-                                .frame(width: 301, height: 52)
-                                .padding(.bottom, 62)
-                            
-                            Text("추후 Waveform이 들어갈 자리입니다.")
-                                .font(.pretendardMedium16)
-                                .tracking(-0.02)
-                                .foregroundStyle(Color.gray50)
-                                .offset(y: -30)
+                        WaveformView(
+                            samples: recordingViewModel.speechMatcher.waveformManager.audioSamples,
+                            isActive: recordingViewModel.speechMatcher.recordingManager.isRecording)
                         }
                         
                         Spacer()
@@ -206,7 +199,7 @@ struct RecordingView: View {
             }
         }
     }
-}
+
 
 #Preview {
     RecordingView()
