@@ -14,6 +14,8 @@ class PlaybackManager: NSObject {
     // MARK: - Published Properties
      var isPlaying: Bool = false          // 재생 중 여부
      var errorMessage: String? = nil      // 에러 메시지 (없으면 nil)
+    var currentTime: Double = 0.0       // 현재 재생 위치 (초)
+    var duration: Double = 0.0          // 전체 재생 길이 (초)
     
     
     // MARK: - Callbacks
@@ -75,12 +77,16 @@ class PlaybackManager: NSObject {
             // [weak self]: 순환참조 방지
             mainMixer.installTap(onBus: 0, bufferSize: 1024, format: mainMixer.outputFormat(forBus: 0))
             { [weak self] buffer, _ in Task
-                { @MainActor in self?.onBufferCaptured?(buffer)}
+                { @MainActor in self?.onBufferCaptured?(buffer)
+                    self?.currentTime += Double(buffer.frameLength) / buffer.format.sampleRate
+                }
             }
             
             // 순환참조 방지를 위해 weak self 구조
 
             try audioEngine.start()
+            duration = Double(buffer.frameLength) / audioFile.processingFormat.sampleRate
+            currentTime = 0.0
 
             //buffer 재생 다 끝나면 자동으로 stop() 호출
             playerNode.scheduleBuffer(buffer, completionCallbackType: .dataPlayedBack) { _ in
@@ -103,6 +109,7 @@ class PlaybackManager: NSObject {
         audioEngine.mainMixerNode.removeTap(onBus: 0)   // 도청기 제거
         audioEngine.stop()
         isPlaying = false
+        currentTime = 0
     }
 }
 
