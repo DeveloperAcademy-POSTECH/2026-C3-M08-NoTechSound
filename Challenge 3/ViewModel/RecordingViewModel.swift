@@ -96,5 +96,10 @@ class RecordingViewModel {
         let recordingURLs = speechMatcher.allRecordingURLs()
         print("ML 전달 준비 완료: \(recordingURLs)")
         // TODO: ML 팀원 코드 연결 예정
+        // TODO: ML 분석 완료 후 아래 호출할 것 (개인정보 보호, 다쓴 녹음 파일 삭제)
+        // speechMatcher.recordingManager.clearAllRecordings()
+
+        
+        
     }
 }
