@@ -16,7 +16,7 @@ struct WaveformView: View {
     private let barHeight: CGFloat = 80  // 파형 컨테이너 높이
     
     var body: some View {
-        HStack(alignment: .center, spacing: 3) {
+        HStack(alignment: .center) {
             ForEach(samples.indices, id: \.self) { index in
                 RoundedRectangle(cornerRadius: 2)
                     .fill(isActive ? Color("Main500") : Color.white.opacity(0.6))
@@ -34,4 +34,10 @@ struct WaveformView: View {
         .frame(height: barHeight)
         .padding(.horizontal)
     }
+}
+
+#Preview {
+    WaveformView(samples: Array(repeating: 0.05, count: 50), isActive: true
+    )
+    .background(Color("Gray900"))
 }
