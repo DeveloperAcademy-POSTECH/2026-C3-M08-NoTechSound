@@ -101,12 +101,11 @@ struct RecordingView: View {
                 
                 if (recordingViewModel.recordStarted) {
                     VStack(spacing: 0) {
-                        ZStack {
                             WaveformView(
                                 samples: recordingViewModel.speechMatcher.waveformManager.audioSamples,
                                 isActive: recordingViewModel.speechMatcher.recordingManager.isRecording
                             )
-                        }
+                        
                         
                         Spacer()
                         
@@ -143,19 +142,13 @@ struct RecordingView: View {
                 
                 if (recordingViewModel.recordPending) {
                     VStack(spacing: 0) {
-                        ZStack {
-                            Rectangle()
-                                .frame(width: 362, height: 52)
-                                .padding(.bottom, 62)
-                            
                             AudioPlayerView(
                                 playbackManager: recordingViewModel.speechMatcher.playbackManager,
                                 onPlay: { recordingViewModel.speechMatcher.playCurrentRecording() },
                                 onStop: { recordingViewModel.speechMatcher.stopPlayback() }
                             )
                             .offset(y: -30)
-                        }
-                        //                        .padding(.bottom, 120)
+                        //.padding(.bottom, 120)
                         
                         Spacer()
                         
@@ -194,7 +187,7 @@ struct RecordingView: View {
                     onDismissParent: {
                         dismiss()
                     })
-                //                .zIndex(1)
+                // .zIndex(1)
             }
             
             if analysisStarted {
