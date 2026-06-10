@@ -84,6 +84,8 @@ class RecordingManager {
                 guard nsError.code != 216 else { return }
                 Task { @MainActor in
                     self.errorMessage = "인식 오류: \(error.localizedDescription)"
+                    print("RecordingManager 에러: \(error.localizedDescription)")
+
                     self.stopRecording(for: stageIndex)
                 }
             }
@@ -142,11 +144,13 @@ class RecordingManager {
                         try self.startSpeechRecognition(for: stageIndex)
                     } catch {
                         self.errorMessage = "음성 인식 시작 실패: \(error.localizedDescription)"
+                        print("RecordingManager 에러: \(error.localizedDescription)")
                     }
                 }
             } else {
                 Task { @MainActor in
                     self.errorMessage = "마이크 또는 음성 인식 권한이 없습니다."
+                    print("RecordingManager 에러: 마이크 또는 음성 인식 권한이 없습니다.")
                 }
             }
         }
