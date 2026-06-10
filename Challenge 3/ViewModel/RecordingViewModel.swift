@@ -8,6 +8,17 @@ import AVFoundation // 마이크 권한이 허용되었는지 확인하기 위�
 class RecordingViewModel {
     var speechMatcher = SpeechMatcherManager()
 
+    init() {
+        // 무음 감지 시 녹음 상태 초기화 및 isSilenceDetected 활성화
+        speechMatcher.recordingManager.onSilenceDetected = {
+            Task { @MainActor in
+                self.isSilenceDetected = true  // 무음 감지 상태
+                self.recordStarted = false // 녹음 중지
+            }
+        }
+    }
+    
+    
     var sentences: [RecordableSentence] = [
         RecordableSentence(sentence: "커피를 너무 많이 마셨나봐요\n심장이 막 두근대고"),
         RecordableSentence(sentence: "네가 없는 거리에는\n내가 할 일이 없어서"),
@@ -38,6 +49,7 @@ class RecordingViewModel {
     var isPlaying: Bool = false
 
     var showPermissionDeniedAlert: Bool = false   // 권한 없을 때 Alert 표시 여부
+    var isSilenceDetected: Bool = false     // 10초 이상 침묵 감지 여부
 
     
     
@@ -64,6 +76,7 @@ class RecordingViewModel {
     func startRecording() {
         // print("녹음 시작")
         Task { @MainActor in    // 권한 확인 후 없으면 설정으로 이동하는 Alert
+            
             let speechGranted = await withCheckedContinuation { continuation in
                 SFSpeechRecognizer.requestAuthorization { status in
                     continuation.resume(returning: status == .authorized)

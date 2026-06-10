@@ -70,7 +70,18 @@ struct RecordingView: View {
                 
                 if (!recordingViewModel.recordStarted && !recordingViewModel.recordPending) {
                     VStack(spacing: 0) {
-                        if (recordingViewModel.isLastSentence) {
+                        
+                        // 10초 침묵 감지 시
+                        if recordingViewModel.isSilenceDetected {
+                            Text("10초 이상 목소리가 감지되지 않아\n녹음이 종료되었어요. 다시 녹음해 주세요.")
+                                .font(.pretendardMedium16)
+                                .multilineTextAlignment(.center)
+                                .foregroundStyle(Color("Gray200"))
+                                .fixedSize(horizontal: false, vertical: true)
+                                .padding(.bottom, 16)
+                        }
+                        
+                       else if (recordingViewModel.isLastSentence) {
                             Text("녹음 버튼을 누르고\n마지막 문장을 따라 읽어주세요.")
                                 .frame(height: 52)
                                 .font(.pretendardMedium16)

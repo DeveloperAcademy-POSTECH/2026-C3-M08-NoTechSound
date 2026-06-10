@@ -18,7 +18,7 @@ class RecordingManager {
     var isRecording: Bool = false        // 녹음 중 여부
     var isStageRecorded: Bool = false    // 현재 단계 녹음 완료 여부
     var errorMessage: String? = nil      // 에러 메시지 (없으면 nil)
-    
+    var isSilenceDetected: Bool = false   // 10초 이상 무음 감지 여부
     
     // MARK: - Private Properties
     private var audioEngine = AVAudioEngine()
@@ -28,10 +28,14 @@ class RecordingManager {
     private var audioFile: AVAudioFile?
     private(set) var recordingURLs: [Int: URL] = [:]
     
+    private var silenceTimer: Timer?       // 무음감지 타이머
+    private var lastSoundTime: Date?       // 마지막으로 소리 감지된 시각
+    
+    
     // MARK: - Callbacks
     var onTextRecognized: ((String) -> Void)?       // 텍스트 인식될 때마다 호출
-    var onBufferCaptured: ((AVAudioPCMBuffer) -> Void)?
-
+    var onBufferCaptured: ((AVAudioPCMBuffer) -> Void)? 
+    var onSilenceDetected: (() -> Void)?    // 10초 이상 침묵 감지 되면 호출
     
     // MARK: - Init
     init() {
@@ -76,6 +80,7 @@ class RecordingManager {
                 Task { @MainActor in
                     self.recognizedText = text
                     self.onTextRecognized?(text)     // MatchingManager로 전달
+                    self.lastSoundTime = Date()      // 단어 입력 받으면 10초 침묵 타이머가 깨지기
                 }
             }
             
@@ -85,7 +90,7 @@ class RecordingManager {
                 Task { @MainActor in
                     self.errorMessage = "인식 오류: \(error.localizedDescription)"
                     print("RecordingManager 에러: \(error.localizedDescription)")
-
+                    
                     self.stopRecording(for: stageIndex)
                 }
             }
@@ -116,6 +121,7 @@ class RecordingManager {
             self.recognitionRequest?.append(buffer)
             try? self.audioFile?.write(from: buffer)
             self.onBufferCaptured?(buffer)
+            
         }
         
         audioEngine.prepare()
@@ -124,6 +130,22 @@ class RecordingManager {
         recognizedText = ""
         errorMessage = nil
         isRecording = true
+        lastSoundTime = Date()
+        
+        //1초마다 소리 감지 확인하고, 소리가 감지 안된 시간이 10초를 넘기면 녹음 종료
+        silenceTimer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { [weak self] _ in
+            guard let self = self else { return }
+            Task { @MainActor in
+                guard let lastSoundTime = self.lastSoundTime else { return }
+                if Date().timeIntervalSince(lastSoundTime) >= 10.0 {
+                    self.isSilenceDetected = true
+                    self.onSilenceDetected?()
+                    self.stopRecording(for: stageIndex)
+                }
+            }
+        }
+        
+        
         isStageRecorded = false
     }
     
@@ -173,6 +195,13 @@ class RecordingManager {
         }
         audioFile = nil
         
+        
+        // 녹음이 종료되면, 침묵 타이머도 새로고침
+        silenceTimer?.invalidate()
+        silenceTimer = nil
+        
+        
+        
         isRecording = false
         isStageRecorded = true
     }
@@ -196,7 +225,7 @@ class RecordingManager {
         print("모든 녹음 파일 삭제 완료")
     }
     
- 
+    
     
     // MARK: - Error Types
     enum SpeechError: Error, LocalizedError {
