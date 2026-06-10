@@ -14,10 +14,10 @@ import AVFoundation
 class WaveformManager {
     
     // MARK: - Properties
-    private let barCount: Int = 50
+    private let barCount: Int = 11
     // 화면에 표시할 막대 개수 (고정값)
     
-    var audioSamples: [Float] = Array(repeating: 0.0, count: 50)
+    var audioSamples: [Float] = Array(repeating: 0.0, count: 11)
     // 막대 높이 각 데이터 목록 (소리 크기 0.0~1.0)
 
 

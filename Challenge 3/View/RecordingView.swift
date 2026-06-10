@@ -105,9 +105,9 @@ struct RecordingView: View {
                                 samples: recordingViewModel.speechMatcher.waveformManager.audioSamples,
                                 isActive: recordingViewModel.speechMatcher.recordingManager.isRecording
                             )
+                            .padding(.bottom, 78)
                         
                         
-                        Spacer()
                         
                         Button(action: {
                             recordingViewModel.stopRecording()
@@ -119,7 +119,7 @@ struct RecordingView: View {
                                     .frame(width: 10, height: 10)
                                     .foregroundStyle(Color("Main500"))
                                 
-                                Text("녹음 종료")
+                                Text("녹음 완료")
                                     .font(.pretendardSemiBold16)
                                     .foregroundStyle(Color("Main500"))
                                     .tracking(-0.02)
@@ -148,9 +148,9 @@ struct RecordingView: View {
                                 onStop: { recordingViewModel.speechMatcher.stopPlayback() }
                             )
                             .offset(y: -30)
-                        //.padding(.bottom, 120)
                         
-                        Spacer()
+                            .padding(.bottom, 120)
+
                         
                         Text("목소리가 잘 담겼는지 들어보세요.")
                             .font(.pretendardMedium16)
