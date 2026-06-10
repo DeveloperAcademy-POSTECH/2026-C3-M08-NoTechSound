@@ -76,7 +76,7 @@ struct RecordingView: View {
                                 .font(.pretendardMedium16)
                                 .tracking(-0.02)
                                 .multilineTextAlignment(.center)
-                                .lineSpacing(16 * 1.6 - 16)
+                                .lineSpacing(16 * 0.4)
                                 .foregroundStyle(Color("Gray200"))
                                 .padding(.bottom, 62)
                         } else {
@@ -85,7 +85,7 @@ struct RecordingView: View {
                                 .font(.pretendardMedium16)
                                 .tracking(-0.02)
                                 .multilineTextAlignment(.center)
-                                .lineSpacing(16 * 1.6 - 16)
+                                .lineSpacing(16 * 0.4)
                                 .foregroundStyle(Color("Gray200"))
                                 .padding(.bottom, 62)
                         }

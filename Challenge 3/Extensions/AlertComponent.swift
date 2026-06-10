@@ -29,7 +29,7 @@ public struct AlertComponent: View {
                 Text (content)
                     .font(.pretendardMedium16)
                     .tracking(-0.2)
-                    .lineSpacing(16 * 1.6 - 16)
+                    .lineSpacing(16 * 0.4)
                     .multilineTextAlignment(.center)
                     .foregroundStyle(Color("Gray300"))
                     .padding(.bottom, 30)

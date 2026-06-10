@@ -23,14 +23,14 @@ struct SentencesView: View {
                                         .tracking(-0.02)
                                         .frame(height: recordingViewModel.sentences[index].isHighlighted ? 26 : 22)
                                         .foregroundStyle(recordingViewModel.sentences[index].isHighlighted ? .main500 : .gray600)
-                                        .padding(.bottom, 6)
+                                        .padding(.bottom, 3.5)
                                 } else {
-                                    Text("\(recordingViewModel.koreanCountStrings[index]) 번째 문장")
+                                    Text("\(recordingViewModel.koreanCountStrings[index])번째 문장")
                                         .font(recordingViewModel.sentences[index].isHighlighted ? .pretendardSemiBold16 : .pretendardSemiBold14)
                                         .tracking(-0.02)
                                         .frame(height: recordingViewModel.sentences[index].isHighlighted ? 26 : 22)
                                         .foregroundStyle(recordingViewModel.sentences[index].isHighlighted ? .main500 : .gray600)
-                                        .padding(.bottom, 6)
+                                        .padding(.bottom, 3.5)
                                 }
                                 
                                 HStack(alignment: .bottom) {
@@ -38,7 +38,7 @@ struct SentencesView: View {
                                         .font(recordingViewModel.sentences[index].isHighlighted ? .pretendardBold28 : .pretendardBold24)
                                         .tracking(-0.02)
                                         .multilineTextAlignment(.leading)
-                                        .lineSpacing(recordingViewModel.sentences[index].isHighlighted ? 28 * 1.6 - 28 : 24 * 1.6 - 24)
+                                        .lineSpacing(recordingViewModel.sentences[index].isHighlighted ? 28 * 0.4 : 24 * 0.4)
                                         .foregroundStyle(recordingViewModel.sentences[index].isHighlighted ? .gray50 : .gray600)
                                         .padding(.bottom, 30)
                                         .id(index)
