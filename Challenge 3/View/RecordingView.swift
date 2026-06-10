@@ -30,6 +30,7 @@ struct RecordingView: View {
                     SentencesView(recordingViewModel: recordingViewModel)
                         .frame(width: 362, height: 394)
                         .padding(.bottom, 83)
+                        .padding(.top, 30)
                     
                     if recordingViewModel.recordStarted {
                         VStack {
@@ -65,6 +66,7 @@ struct RecordingView: View {
                         }
                         .frame(width: 362, height: 394)
                         .padding(.bottom, 83)
+                        .padding(.top, 30)
                     }
                 }
                 
@@ -76,7 +78,7 @@ struct RecordingView: View {
                                 .font(.pretendardMedium16)
                                 .tracking(-0.02)
                                 .multilineTextAlignment(.center)
-                                .lineSpacing(16 * 1.6 - 16)
+                                .lineSpacing(16 * 0.4)
                                 .foregroundStyle(Color("Gray200"))
                                 .padding(.bottom, 62)
                         } else {
@@ -85,7 +87,7 @@ struct RecordingView: View {
                                 .font(.pretendardMedium16)
                                 .tracking(-0.02)
                                 .multilineTextAlignment(.center)
-                                .lineSpacing(16 * 1.6 - 16)
+                                .lineSpacing(16 * 0.4)
                                 .foregroundStyle(Color("Gray200"))
                                 .padding(.bottom, 62)
                         }

@@ -32,7 +32,7 @@ struct MainView: View {
                     .font(.pretendardRegular18)
                     .foregroundStyle(Color("Gray300"))
                     .tracking(-0.2)
-                    .lineSpacing(18 * 1.6 - 18)
+                    .lineSpacing(18 * 0.4)
                     .multilineTextAlignment(.center)
                 
                 Spacer()
