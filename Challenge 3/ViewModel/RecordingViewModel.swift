@@ -1,6 +1,8 @@
 import Observation
 import Foundation
 
+import Speech       // 음성인식 권한이 허용되었는지 확인하기 위해
+import AVFoundation // 마이크 권한이 허용되었는지 확인하기 위해
 
 @Observable
 class RecordingViewModel {
@@ -35,6 +37,9 @@ class RecordingViewModel {
     var recordPending: Bool = false
     var isPlaying: Bool = false
 
+    var showPermissionDeniedAlert: Bool = false   // 권한 없을 때 Alert 표시 여부
+
+    
     
     enum IndicatorStatus {
         case recording, completed, pending
@@ -58,9 +63,25 @@ class RecordingViewModel {
     
     func startRecording() {
         // print("녹음 시작")
-        recordStarted = true
-        sentences[currentIndex].isHighlighted = true
-        speechMatcher.startRecording()
+        Task { @MainActor in    // 권한 확인 후 없으면 설정으로 이동하는 Alert
+            let speechGranted = await withCheckedContinuation { continuation in
+                SFSpeechRecognizer.requestAuthorization { status in
+                    continuation.resume(returning: status == .authorized)
+                }
+            }
+            
+            let micGranted = await AVAudioApplication.requestRecordPermission()
+            
+            
+            if speechGranted && micGranted {
+                recordStarted = true
+                sentences[currentIndex].isHighlighted = true
+                speechMatcher.startRecording()
+            } else {
+                print("권한 없음 - speech: \(speechGranted), mic: \(micGranted)")
+                showPermissionDeniedAlert = true
+            }
+        }
     }
         
     func stopRecording() {

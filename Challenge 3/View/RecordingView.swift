@@ -90,7 +90,7 @@ struct RecordingView: View {
                                 .padding(.bottom, 62)
                         }
                         
-                     //   Spacer()
+                        //   Spacer()
                         
                         ButtonComponent(width: 160, height: 58, cornerRadius: 150, priority: .primary, status: .active, label: "녹음하기", iconName: "Rec", iconWidth: 11, iconHeight: 11, iconColor: .gray800) {
                             recordingViewModel.startRecording()
@@ -102,11 +102,11 @@ struct RecordingView: View {
                 
                 if (recordingViewModel.recordStarted) {
                     VStack(spacing: 0) {
-                            WaveformView(
-                                samples: recordingViewModel.speechMatcher.waveformManager.audioSamples,
-                                isActive: recordingViewModel.speechMatcher.recordingManager.isRecording
-                            )
-                            .padding(.bottom, 78)
+                        WaveformView(
+                            samples: recordingViewModel.speechMatcher.waveformManager.audioSamples,
+                            isActive: recordingViewModel.speechMatcher.recordingManager.isRecording
+                        )
+                        .padding(.bottom, 78)
                         
                         
                         
@@ -144,15 +144,15 @@ struct RecordingView: View {
                 
                 if (recordingViewModel.recordPending) {
                     VStack(spacing: 0) {
-                            AudioPlayerView(
-                                playbackManager: recordingViewModel.speechMatcher.playbackManager,
-                                onPlay: { recordingViewModel.speechMatcher.playCurrentRecording() },
-                                onStop: { recordingViewModel.speechMatcher.stopPlayback() }
-                            )
-                            .offset(y: -30)
+                        AudioPlayerView(
+                            playbackManager: recordingViewModel.speechMatcher.playbackManager,
+                            onPlay: { recordingViewModel.speechMatcher.playCurrentRecording() },
+                            onStop: { recordingViewModel.speechMatcher.stopPlayback() }
+                        )
+                        .offset(y: -30)
                         
-                            .padding(.bottom, 120)
-
+                        .padding(.bottom, 120)
+                        
                         
                         Text("목소리가 잘 담겼는지 들어보세요.")
                             .font(.pretendardMedium16)
@@ -192,9 +192,16 @@ struct RecordingView: View {
                 // .zIndex(1)
             }
             
+            if recordingViewModel.showPermissionDeniedAlert {
+                PermissionAlertView(isPresented: $recordingViewModel.showPermissionDeniedAlert)
+            }
+            
+            
             if analysisStarted {
                 AnalysisView(isPresented: $analysisStarted)
             }
+                
+              
         }
     }
 }
