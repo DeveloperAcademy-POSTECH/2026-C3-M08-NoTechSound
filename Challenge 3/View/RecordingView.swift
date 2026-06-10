@@ -90,12 +90,13 @@ struct RecordingView: View {
                                 .padding(.bottom, 62)
                         }
                         
-                        Spacer()
+                     //   Spacer()
                         
                         ButtonComponent(width: 160, height: 58, cornerRadius: 150, priority: .primary, status: .active, label: "녹음하기", iconName: "Rec", iconWidth: 11, iconHeight: 11, iconColor: .gray800) {
                             recordingViewModel.startRecording()
                         }
                         .padding(.bottom, 120)
+                        .padding(.top, 62)
                     }
                 }
                 
@@ -137,6 +138,7 @@ struct RecordingView: View {
                         }
                         )
                         .padding(.bottom, 120)
+                        .padding(.top, 62)
                     }
                 }
                 
