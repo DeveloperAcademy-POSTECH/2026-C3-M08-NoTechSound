@@ -30,6 +30,7 @@ struct RecordingView: View {
                     SentencesView(recordingViewModel: recordingViewModel)
                         .frame(width: 362, height: 394)
                         .padding(.bottom, 83)
+                        .padding(.top, 30)
                     
                     if recordingViewModel.recordStarted {
                         VStack {
@@ -65,6 +66,7 @@ struct RecordingView: View {
                         }
                         .frame(width: 362, height: 394)
                         .padding(.bottom, 83)
+                        .padding(.top, 30)
                     }
                 }
                 
