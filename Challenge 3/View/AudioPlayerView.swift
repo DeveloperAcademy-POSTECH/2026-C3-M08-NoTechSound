@@ -33,29 +33,27 @@ struct AudioPlayerView: View {
                     onPlay()
                 }
             }) {
-                Image(systemName: playbackManager.isPlaying ? "pause.fill" : "play.fill")
+                Image(playbackManager.isPlaying ? "StartedPlay" : "StartPlay")
                     .resizable()
-                    .frame(width: 14, height: 14)
-                    .foregroundStyle(Color("Main500"))
+                    .frame(width: 30, height: 30)
             }
             
             // 프로그레스 바
-            GeometryReader { geometry in
                 ZStack(alignment: .leading) {
-                    RoundedRectangle(cornerRadius: 2)
-                        .fill(Color("Gray700"))
-                        .frame(height: 3)
+                    RoundedRectangle(cornerRadius: 50)
+                        .fill(Color("Gray500"))
+                        .frame(width: 316, height: 6)
+                        //.padding(.trailing, 103)
+                        //.padding(.horizontal, 1)
+
                     
-                    RoundedRectangle(cornerRadius: 2)
-                        .fill(Color("Main500"))
-                        .frame(width: min(geometry.size.width * progress, geometry.size.width), height: 3)
+                    RoundedRectangle(cornerRadius: 50)
+                        .fill(Color("Gray50"))
+                        .frame(width: min(316 * CGFloat(progress), 316), height: 6)
                 }
-                .frame(maxHeight: .infinity)
-            }
-            .frame(height: 3)
         }
-        .frame(width: 330, height: 52)
-        .padding(.horizontal, 20)
+        .frame(width: 362, height: 30)
+        //.padding(.horizontal, 20)
     }
     }
 
