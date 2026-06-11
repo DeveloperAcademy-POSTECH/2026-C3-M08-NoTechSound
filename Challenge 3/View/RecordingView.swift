@@ -186,6 +186,10 @@ struct RecordingView: View {
                 .padding(.bottom, 60)
             }
             
+            if recordingViewModel.showPermissionDeniedAlert {
+                PermissionAlertView(isPresented: $recordingViewModel.showPermissionDeniedAlert)
+            }
+            
             if showAlert {
                 RecordingEndAlertView(
                     isPresented: $showAlert,
