@@ -3,6 +3,10 @@ import SwiftUI
 struct ResultFirstPageView: View {
     var resultsViewModel: ResultsViewModel
     
+    @State var isCaptureMode: Bool = false
+    
+    @State var offsetX: CGFloat = 400
+    
     var body: some View {
         ZStack {
             Image(resultsViewModel.artistNames[0])
@@ -32,9 +36,17 @@ struct ResultFirstPageView: View {
                     .font(.calSansRegular130)
                     .tracking(-0.02)
                     .foregroundStyle(Color.white)
+                    .offset(x: isCaptureMode ? 0 : offsetX)
             }
         }
         .ignoresSafeArea()
+        .onAppear {
+            DispatchQueue.main.asyncAfter(deadline: .now()) {
+                withAnimation(.smooth(duration: 2.5)) {
+                    offsetX = 0
+                }
+            }
+        }
     }
 }
 
