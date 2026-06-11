@@ -33,7 +33,7 @@ struct ResultsView: View {
                                 let screenSize = windowScene.screen.bounds.size
                                 
                                 if resultsViewModel.currentPage == 2 {
-                                    let targetView = ResultSecondPageView(resultsViewModel: $resultsViewModel)
+                                    let targetView = ResultSecondPageView(resultsViewModel: $resultsViewModel, isCaptureMode: true)
                                         .frame(width: screenSize.width, height: screenSize.height)
                                     
                                     let renderer = ImageRenderer(content: targetView)
@@ -74,6 +74,29 @@ struct ResultsView: View {
                 }
                 .padding(.top, 100)
                 
+                
+                HStack(spacing: 0) {
+                    Button(action: {
+                        if resultsViewModel.currentPage != 0 {
+                            resultsViewModel.currentPage -= 1
+                        }
+                    }) {
+                        Rectangle()
+                            .frame(width: geometry.size.width / 2, height: geometry.size.height / 3 * 2)
+                            .foregroundStyle(Color.clear)
+                    }
+                    
+                    Button(action: {
+                        if resultsViewModel.currentPage < resultsViewModel.totalPages {
+                            resultsViewModel.currentPage += 1
+                        }
+                    }) {
+                        Rectangle()
+                            .frame(width: geometry.size.width / 2, height: geometry.size.height / 3 * 2)
+                            .foregroundStyle(Color.clear)
+                    }
+                }
+                
                 if showAlert {
                     AlertComponent(hasTextButton: false,
                                    title: "결과를 저장하셨나요?",
@@ -91,28 +114,6 @@ struct ResultsView: View {
                 
                 if showMainView {
                     MainView()
-                }
-                
-                HStack(spacing: 0) {
-                    Button(action: {
-                        if resultsViewModel.currentPage != 0 {
-                            resultsViewModel.currentPage -= 1
-                        }
-                    }) {
-                        Rectangle()
-                            .frame(width: geometry.size.width / 2)
-                            .foregroundStyle(Color.clear)
-                    }
-                    
-                    Button(action: {
-                        if resultsViewModel.currentPage < resultsViewModel.totalPages {
-                            resultsViewModel.currentPage += 1
-                        }
-                    }) {
-                        Rectangle()
-                            .frame(width: geometry.size.width / 2)
-                            .foregroundStyle(Color.clear)
-                    }
                 }
             }
 
