@@ -26,6 +26,11 @@ class SpeechMatcherManager: NSObject {
     var waveformManager = WaveformManager()
     
     
+    // MARK: - Callbacks
+    var onMatchingUpdated: ((Int)->Void)?
+    var onStageComplete: (() -> Void)?  // 마지막 단어 매칭 시 호출
+    
+    
     // MARK: - Init
     override init() {
         super.init()
@@ -34,6 +39,13 @@ class SpeechMatcherManager: NSObject {
             let newIndex = self.matchingManager.checkMatching(recognizedText: text)
             if newIndex > self.matchingManager.currentIndex {
                 self.matchingManager.currentIndex = newIndex
+                self.onMatchingUpdated?(newIndex)  // 매칭 인덱스 업데이트를 외부(RecordingViewModel)에 전달
+                
+                if self.matchingManager.isCurrentStageComplete {
+                    Task { @MainActor in
+                            self.onStageComplete?()
+                        }
+                }
             }
         }
         

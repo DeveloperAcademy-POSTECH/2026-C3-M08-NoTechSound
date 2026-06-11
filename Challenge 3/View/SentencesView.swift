@@ -14,10 +14,10 @@ struct SentencesView: View {
                         Rectangle()
                             .frame(height: 150)
                             .foregroundStyle(Color.clear)
-                        
-                        ForEach(0..<recordingViewModel.sentences.count, id: \.self) { index in
+    
+                        ForEach(Array(recordingViewModel.sentences.enumerated()), id: \.offset) { index, sentence in
                             VStack(alignment: .leading) {
-                                if index == recordingViewModel.sentences.count - 1 {
+                                if index == recordingViewModel.sentences.count - 1 as Int{
                                     Text("마지막 문장")
                                         .font(recordingViewModel.sentences[index].isHighlighted ? .pretendardSemiBold16 : .pretendardSemiBold14)
                                         .tracking(-0.02)
@@ -34,12 +34,25 @@ struct SentencesView: View {
                                 }
                                 
                                 HStack(alignment: .bottom) {
-                                    Text("\(recordingViewModel.sentences[index].sentence)")
-                                        .font(recordingViewModel.sentences[index].isHighlighted ? .pretendardBold28 : .pretendardBold24)
-                                        .tracking(-0.02)
-                                        .multilineTextAlignment(.leading)
-                                        .lineSpacing(recordingViewModel.sentences[index].isHighlighted ? 28 * 1.6 - 28 : 24 * 1.6 - 24)
-                                        .foregroundStyle(recordingViewModel.sentences[index].isHighlighted ? .gray50 : .gray600)
+                                    VStack(alignment: .leading, spacing: 4) {
+                                        ForEach(Array(recordingViewModel.sentences[index].displayWords.enumerated()), id: \.offset) { lineIndex, line in
+                                            HStack(spacing: 6) {
+                                                ForEach(Array(line.enumerated()), id: \.offset) { wordIndex, word in
+                                                   
+                                                    // 현재 단어 인덱스 계산 
+                                                    let globalIndex = recordingViewModel.sentences[index].displayWords[0..<lineIndex].reduce(0) { $0 + $1.count } + wordIndex
+                                                    
+                                                    Text(word)
+                                                        .font(recordingViewModel.sentences[index].isHighlighted ? .pretendardBold28 : .pretendardBold24)
+                                                        .tracking(-0.02)
+                                                        .foregroundStyle(
+                                                            !recordingViewModel.sentences[index].isHighlighted ? .gray600 :
+                                                            globalIndex <= recordingViewModel.sentences[index].matchedWordIndex ? .gray50 : .gray600
+                                                        )
+                                                }
+                                            }
+                                        }
+                                    }
                                         .padding(.bottom, 30)
                                         .id(index)
                                         .onTapGesture {

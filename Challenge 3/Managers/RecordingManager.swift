@@ -77,10 +77,16 @@ class RecordingManager {
             
             if let result = result {
                 let text = result.bestTranscription.formattedString
+                let isFinal = result.isFinal
                 Task { @MainActor in
                     self.recognizedText = text
                     self.onTextRecognized?(text)     // MatchingManager로 전달
                     self.lastSoundTime = Date()      // 단어 입력 받으면 10초 침묵 타이머가 깨지기
+                    
+                    if isFinal {
+                        self.stopRecording(for: stageIndex)
+                    }
+                    
                 }
             }
             
@@ -95,11 +101,7 @@ class RecordingManager {
                 }
             }
             
-            if result?.isFinal == true {
-                Task { @MainActor in
-                    self.stopRecording(for: stageIndex)
-                }
-            }
+        
         }
         
         let inputNode = audioEngine.inputNode
