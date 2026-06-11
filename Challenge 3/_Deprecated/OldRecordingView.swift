@@ -46,7 +46,7 @@ struct OldRecordingView: View {
                         .cornerRadius(16)
                         .foregroundStyle(Color("Gray800"))
                     
-                    Text("\(recordingViewModel.currentSentence.sentence)")
+                    Text("\(recordingViewModel.currentSentence.displaySentence)")
                         .frame(width: 300, height: 150)
                         .font(.pretendardBold22)
                         .tracking(-0.02)

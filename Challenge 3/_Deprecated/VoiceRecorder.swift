@@ -56,8 +56,8 @@ class VoiceRecorder: NSObject, AVAudioRecorderDelegate, AVAudioPlayerDelegate {
     func startRecording(for currentIndex: Int) {
         activateAudioSession()
         
-        let inputNode = audioEngine.inputNode
-        let bus = 0
+  //      let inputNode = audioEngine.inputNode
+  //      let bus = 0
         
         // var hardwareFormat
         
