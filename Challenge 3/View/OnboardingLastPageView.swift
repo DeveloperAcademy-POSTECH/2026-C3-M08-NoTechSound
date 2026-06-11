@@ -20,7 +20,7 @@ struct OnboardingLastPageView: View {
                         .foregroundStyle(Color("Gray50"))
                         .tracking(-0.02)
                         .multilineTextAlignment(.center)
-                        .lineSpacing(26 * 1.6 - 26)
+                        .lineSpacing(26 * 0.4)
                         .padding(.bottom, 85)
                     
                     VStack(alignment: .leading, spacing: 0) {

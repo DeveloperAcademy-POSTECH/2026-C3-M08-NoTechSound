@@ -8,8 +8,6 @@ import AVFoundation // 마이크 권한이 허용되었는지 확인하기 위�
 class RecordingViewModel {
     var speechMatcher = SpeechMatcherManager()
 
-    
-    
     var sentences: [RecordableSentence] = []
     init() {
         let allSentences: [RecordableSentence] = [
@@ -177,23 +175,25 @@ class RecordingViewModel {
         }
     }
     
+    var randomSentences: [RecordableSentence] = []
+    
     var koreanCountStrings: [String] = ["첫", "두", "세", "네", "다섯", "여섯", "일곱", "여덟", "아홉", "열"]
     
     var currentIndex: Int = 0
     var canMoveTo: Int {
         var count: Int = 0
-        for i in 0..<sentences.count {
-            if sentences[i].isRecorded {
+        for i in 0..<randomSentences.count {
+            if randomSentences[i].isRecorded {
                 count += 1
             }
         }
         return count
     }
-    var totalCount: Int { sentences.count }
-    var currentSentence: RecordableSentence { sentences[currentIndex] }
+    var totalCount: Int { randomSentences.count }
+    var currentSentence: RecordableSentence { randomSentences[currentIndex] }
     var currentKoreanCountString: String { koreanCountStrings[currentIndex] }
     var isLastSentence: Bool { currentIndex == totalCount - 1 }
-    var isRecorded: Bool { sentences[currentIndex].isRecorded }
+    var isRecorded: Bool { randomSentences[currentIndex].isRecorded }
     var recordStarted: Bool = false
     var recordPending: Bool = false
     var isPlaying: Bool = false
@@ -217,9 +217,13 @@ class RecordingViewModel {
         }
     }
     
+    func getRandomSentences() {
+        self.randomSentences = Array(sentences.shuffled().prefix(5))
+    }
+    
     func highlightSentence(at index: Int) {
-        for i in 0..<sentences.count {
-            sentences[i].isHighlighted = (i == index)
+        for i in 0..<randomSentences.count {
+            randomSentences[i].isHighlighted = (i == index)
         }
     }
     

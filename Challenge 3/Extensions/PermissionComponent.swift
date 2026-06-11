@@ -31,7 +31,7 @@ struct PermissionComponent: View {
                     .foregroundStyle(Color("Gray300"))
                     .tracking(-0.02)
                     .multilineTextAlignment(.leading)
-                    .lineSpacing(16 * 1.6 - 16)
+                    .lineSpacing(16 * 0.4)
             }
         }
     }

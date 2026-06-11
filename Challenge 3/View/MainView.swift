@@ -32,7 +32,7 @@ struct MainView: View {
                     .font(.pretendardRegular18)
                     .foregroundStyle(Color("Gray300"))
                     .tracking(-0.2)
-                    .lineSpacing(18 * 1.6 - 18)
+                    .lineSpacing(18 * 0.4)
                     .multilineTextAlignment(.center)
                 
                 Spacer()
@@ -66,6 +66,9 @@ struct MainView: View {
             if showAlert {
                 RecordingStartAlertView(isPresented: $showAlert, showRecordingView: $showRecordingView)
             }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: NSNotification.Name("메인으로"))) { _ in
+            showRecordingView = false
         }
     }
 }

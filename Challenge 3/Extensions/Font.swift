@@ -34,4 +34,13 @@ extension Font {
     static let pretendardSemiBold14: Font = .custom("Pretendard-SemiBold", size: 14)
     static let pretendardMedium14: Font = .custom("Pretendard-Medium", size: 14)
     static let pretendardRegular14: Font = .custom("Pretendard-Regular", size: 14)
+    
+    static let interBlack24: Font = .custom("Inter24pt-Black", size: 24.74)
+    static let interBold12: Font = .custom("Inter18pt-Bold", size: 12)
+    static let interBold13: Font = .custom("Inter18pt-Bold", size: 13.03)
+    static let interBold70: Font = .custom("Inter28pt-Bold", size: 70)
+    static let interExtraBold122: Font = .custom("Inter28pt-ExtraBold", size: 122.12)
+    
+    static let calSansRegular60: Font = .custom("CalSans-Regular", size: 60)
+    static let calSansRegular130: Font = .custom("CalSans-Regular", size: 129.62)
 }

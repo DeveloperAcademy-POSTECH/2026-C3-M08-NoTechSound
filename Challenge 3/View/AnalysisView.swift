@@ -2,6 +2,8 @@ import SwiftUI
 
 struct AnalysisView: View {
     var background = Color("Gray900")
+    @State private var showResultsView: Bool = false
+    
     @Binding var isPresented: Bool
     @State var tipSentence: String = ""
     
@@ -71,7 +73,11 @@ struct AnalysisView: View {
                     Spacer()
                     
                     ButtonComponent(width: 362, height: 56, cornerRadius: 16, priority: .primary, status: .active, label: "분석 결과 보기") {
-                        // 결과 View로 이동
+                        DispatchQueue.main.asyncAfter(deadline: .now()) {
+                            withAnimation(.snappy(duration: 0.5)) {
+                                showResultsView = true
+                            }
+                        }
                     }
                     .padding(.vertical, 10)
                     .padding(.bottom, 60)
@@ -102,17 +108,23 @@ struct AnalysisView: View {
                     
                 }
             }
+            
+            if showResultsView {
+                ResultsView()
+            }
         }
         .onAppear {
             if let randomTip = tipSentences.randomElement() {
                 tipSentence = randomTip
             }
             
+            // 아래 DispatchQueue 코드는 분석 완료 화면을 보기 위한 목업이기 때문에 지우셔도 괜찮습니다~
             DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
                 withAnimation(.easeInOut(duration: 3.0)) {
                     progress = 1.0
                 }
             }
+            // 여기까지~
         }
     }
 }
