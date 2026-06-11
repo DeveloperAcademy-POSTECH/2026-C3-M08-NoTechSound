@@ -302,7 +302,7 @@ class RecordingViewModel {
             print("ML 전달 준비 완료: \(mergedURL)")
             Task {
                 do {
-                    let output = try await VoiceSimilarityAnalyzer().analyzeMergedRecording()
+                    let output = try await VoiceSimilarityAnalyzer().analyze(wavURL: mergedURL)
                     await MainActor.run {
                         resultsViewModel.update(with: output)
                     }

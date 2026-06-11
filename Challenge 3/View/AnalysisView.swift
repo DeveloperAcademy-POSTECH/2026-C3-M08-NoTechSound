@@ -50,8 +50,6 @@ struct AnalysisView: View {
                             )
                             .frame(width: 140, height: 140)
                             .rotationEffect(Angle(degrees: -90))
-                        //                            .animation(.linear(duration: 0.3), value: progress)
-                        
                     }
                 }
                 .padding(.bottom, 22)
@@ -120,7 +118,7 @@ struct AnalysisView: View {
             }
             
             // 아래 DispatchQueue 코드는 분석 완료 화면을 보기 위한 목업이기 때문에 지우셔도 괜찮습니다~
-            DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 3.0) {
                 withAnimation(.easeInOut(duration: 3.0)) {
                     progress = 1.0
                 }
