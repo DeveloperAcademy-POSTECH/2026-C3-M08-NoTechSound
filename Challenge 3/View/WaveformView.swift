@@ -22,16 +22,16 @@ struct WaveformView: View {
                     .fill(Color("Gray100"))
                     .frame(
                         width: 3,
-                        height: min(48, max(12, CGFloat(samples[index]) * 30 * barHeight))
+                        height: min(48, max(12, CGFloat(samples[index]) * 50 * barHeight))
                         //  소리 없을 때도 최소 높이 4pt 유지
                         // samples[index] : RMS값 (0.0 ~ 0.1 사이 아주 작은 수)
-                        // * 30 : 화면에 보이도록 증폭
+                        // * 50 : 화면에 보이도록 증폭
                         // * barHeight : 컨테이너 높이(80pt) 기준으로 실제 픽셀값으로 변환 = 컨테이너 높이 비율을 맞춤
                     )
             }
         }
         .frame(maxWidth: 101)
-        .frame(maxHeight: barHeight)
+        .frame(height: 56)
         .padding(.horizontal)
     }
 }

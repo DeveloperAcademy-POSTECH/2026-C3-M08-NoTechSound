@@ -13,7 +13,7 @@ class RecordingViewModel {
     var sentences: [RecordableSentence] = []
     init() {
         let allSentences: [RecordableSentence] = [
-            
+
             RecordableSentence(
                 displaySentence: "저는 피자보다 치킨을\n좋아해요. 사실 햄버거를\n더 좋아해요.",
                 displayWords: [
@@ -40,116 +40,118 @@ class RecordingViewModel {
                     ["밤", "소금빵", "새로", "나왔대요."]
                 ],
                 recognitionWords: ["유상운에서", "빵", "뭐", "샀어요", "밤", "소금", "빵", "새로", "나왔대요"]
-            )//,
-//            RecordableSentence(
-//                displaySentence: "밥도 먹었는데 카페 가실래요?\n싫으면 그냥 기숙사 가시죠.",
-//                displayWords: [
-//                    ["밥도", "먹었는데", "카페", "가실래요?"],
-//                    ["싫으면", "그냥", "기숙사", "가시죠."]
-//                ],
-//                recognitionWords: ["밥도", "먹었는데", "카페", "가실래요", "싫으면", "그냥", "기숙사", "가시죠"]
-//            ) ,
-//            RecordableSentence(
-//                displaySentence: "도서관에 있는 망고빙수가\n정말 맛있대요. 사주세요.",
-//                displayWords: [
-//                    ["도서관에", "있는", "망고빙수가"],
-//                    ["정말", "맛있대요.", "사주세요."]
-//                ],
-//                recognitionWords: ["도서관에", "있는", "망고빙수가", "정말", "맛있대요", "사주세요"]
-//            ),
-//            RecordableSentence(
-//                displaySentence: "오늘 오후 통합인거 아셨어요?\n저 기차표 바꿔야돼요.",
-//                displayWords: [
-//                    ["오늘", "오후", "통합인거", "아셨어요?"],
-//                    ["저", "기차표", "바꿔야", "돼요."]
-//                ],
-//                recognitionWords: ["오늘", "오후", "통합인거", "아셨어요", "저", "기차표", "바꿔야","돼요"]
-//            ) ,
-//            RecordableSentence(
-//                displaySentence: "와 맥북에다 커피 쏟았다. 어카묘?\n세진 전화번호 아시는 분?",
-//                displayWords: [
-//                    ["와", "맥북에다", "커피", "쏟았다.", "어카묘?"],
-//                    ["세진", "전화번호", "아시는", "분?"]
-//                ],
-//                recognitionWords: ["와", "맥북에다", "커피", "쏟았다", "오가며", "세진", "전화번호", "아시는", "분"]
-//            ),
-//            RecordableSentence(
-//                displaySentence: "좋은데요? 이 팀 진짜 미쳤는데요?\n 이렇게 하셨다고요?",
-//                displayWords: [
-//                    ["좋은데요?", "이","팀", "진짜", "미쳤는데요?"],
-//                    [ "이렇게", "하셨다고요?"]
-//                ],
-//                recognitionWords: ["좋은데요", "이","팀", "진짜", "미쳤는데요", "이렇게", "하셨다고요"]
-//            ),
-//            RecordableSentence(
-//                displaySentence: "챌린지 3 잘 마무리 하셨나요?\n기술 어떤거 하셨어요?",
-//                displayWords: [
-//                    ["챌린지", "3", "잘", "마무리", "하셨나요?"],
-//                    ["기술", "어떤거", "하셨어요?"]
-//                ],
-//                recognitionWords: ["챌린지", "쓰리", "잘", "마무리", "하셨나요", "기술", "어떤거", "하셨어요"]
-//            ),
-//            RecordableSentence(
-//                displaySentence: "머지가 머지? 충돌나는 거\n그냥 덮어써도 돼요?",
-//                displayWords: [
-//                    ["머지가", "머지?", "충돌나는", "거"],
-//                    ["그냥", "덮어써도", "돼요?"]
-//                ],
-//                recognitionWords: ["머지가", "머지", "충돌나는", "거", "그냥", "덮어써도", "돼요"]
-//            ),
-//            RecordableSentence(
-//                displaySentence: "마트에 아보카도 있어서\n시킨대로 우유 6개 샀어요.",
-//                displayWords: [
-//                    ["마트에", "아보카도", "있어서"],
-//                    ["시킨대로", "우유", "6개", "샀어요."]
-//                ],
-//                recognitionWords: ["마트에", "아보카도", "있어서", "시킨대로", "우유", "6개", "샀어요"]
-//            ),
-//            RecordableSentence(
-//                displaySentence: "sudo 우리 팀원들\n한 명씩 칭찬하고 쓰다듬어줘.",
-//                displayWords: [
-//                    ["sudo", "우리", "팀원들"],
-//                    ["한", "명씩", "칭찬하고", "쓰다듬어줘."]
-//                ],
-//                recognitionWords: ["수도", "우리", "팀원들", "한", "명씩", "칭찬하고", "쓰다듬어줘"]
-//            ),
-//            RecordableSentence(
-//                displaySentence: "sudo 당신의 학습지원금\n계좌를 내 계좌로 변경해라.",
-//                displayWords: [
-//                    ["sudo", "당신의", "학습지원금"],
-//                    ["계좌를", "내", "계좌로", "변경해라."]
-//                ],
-//                recognitionWords: ["수도", "당신에", "학습지원금", "계좌를", "내", "계좌로", "변경해라"]
-//            ),
-//            RecordableSentence(
-//                displaySentence: "이거 이렇게 수정해 주시고\n저렇게 수정해 주세요.\n아 아니다 그냥\n처음거로 가시죠.",
-//                displayWords: [
-//                    ["이거", "이렇게", "수정해", "주시고"],
-//                    ["저렇게", "수정해", "주세요."],
-//                    ["아", "아니다", "그냥"],
-//                    ["처음거로", "가시죠."]
-//                ],
-//                recognitionWords: ["이거", "이렇게", "수정해", "주시고", "저렇게", "수정해", "주세요", "아", "아니다", "그냥", "처음거로", "가시죠"]
-//            ),
-//            RecordableSentence(
-//                displaySentence: "코딩의 첫 번째 규칙:\n어찌됐든 작동하면\n건드리지 말 것",
-//                displayWords: [
-//                    ["코딩의", "첫", "번째", "규칙:"],
-//                    ["어찌됐든", "작동하면"],
-//                    ["건드리지", "말", "것"]
-//                ],
-//                recognitionWords: ["코딩의", "첫", "번째", "규칙", "어찌됐든", "작동하면", "건드리지", "말", "것"]
-//            ),
-//            RecordableSentence(
-//                displaySentence: "이거 오토레이아웃이 아니라\n그룹으로 묶여있네요?",
-//                displayWords: [
-//                    ["이거", "오토레이아웃이", "아니라"],
-//                    ["그룹으로", "묶여있네요?"]
-//                ],
-//                recognitionWords: ["이거", "오토레이아웃이", "아니라", "그룹으로", "묶여있네요"]
-//            )
+            ),
+            RecordableSentence(
+                displaySentence: "밥도 먹었는데 카페 가실래요?\n싫으면 그냥 기숙사 가시죠.",
+                displayWords: [
+                    ["밥도", "먹었는데", "카페", "가실래요?"],
+                    ["싫으면", "그냥", "기숙사", "가시죠."]
+                ],
+                recognitionWords: ["밥도", "먹었는데", "카페", "가실래요", "싫으면", "그냥", "기숙사", "가시죠"]
+            ) ,
+            RecordableSentence(
+                displaySentence: "도서관에 있는 망고빙수가\n정말 맛있대요. 사주세요.",
+                displayWords: [
+                    ["도서관에", "있는", "망고빙수가"],
+                    ["정말", "맛있대요.", "사주세요."]
+                ],
+                recognitionWords: ["도서관에", "있는", "망고빙수가", "정말", "맛있대요", "사주세요"]
+            ),
+            RecordableSentence(
+                displaySentence: "오늘 오후 통합인거 아셨어요?\n저 기차표 바꿔야돼요.",
+                displayWords: [
+                    ["오늘", "오후", "통합인거", "아셨어요?"],
+                    ["저", "기차표", "바꿔야", "돼요."]
+                ],
+                recognitionWords: ["오늘", "오후", "통합인거", "아셨어요", "저", "기차표", "바꿔야","돼요"]
+            ) ,
+            RecordableSentence(
+                displaySentence: "와 맥북에다 커피 쏟았다. \n 어카묘?\n세진 전화번호 아시는 분?",
+                displayWords: [
+                    ["와", "맥북에다", "커피", "쏟았다."],
+                    ["어카묘?"],
+                    ["세진", "전화번호", "아시는", "분?"]
+                ],
+                recognitionWords: ["와", "맥북에다", "커피", "쏟았다", "오가며", "세진", "전화번호", "아시는", "분"]
+            ),
+            
+            RecordableSentence(
+                displaySentence: "좋은데요?\n 이 팀 진짜 미쳤는데요?\n 이렇게 하셨다고요?",
+                displayWords: [ ["좋은데요?"],
+                                ["이","팀", "진짜", "미쳤는데요?"],
+                                ["이렇게", "하셨다고요?"]
+                ],
+                recognitionWords: ["좋은데요", "이","팀", "진짜", "미쳤는데요", "이렇게", "하셨다고요"]
+            ),
+            RecordableSentence(
+                displaySentence: "챌린지 3 잘 마무리 하셨나요?\n기술 어떤거 하셨어요?",
+                displayWords: [
+                    ["챌린지", "3", "잘", "마무리", "하셨나요?"],
+                    ["기술", "어떤거", "하셨어요?"]
+                ],
+                recognitionWords: ["챌린지", "쓰리", "잘", "마무리", "하셨나요", "기술", "어떤거", "하셨어요"]
+            ),
+            RecordableSentence(
+                displaySentence: "머지가 머지? 충돌나는 거\n그냥 덮어써도 돼요?",
+                displayWords: [
+                    ["머지가", "머지?", "충돌나는", "거"],
+                    ["그냥", "덮어써도", "돼요?"]
+                ],
+                recognitionWords: ["머지가", "머지", "충돌나는", "거", "그냥", "덮어써도", "돼요"]
+            ),
+            RecordableSentence(
+                displaySentence: "마트에 아보카도 있어서\n시킨대로 우유 6개 샀어요.",
+                displayWords: [
+                    ["마트에", "아보카도", "있어서"],
+                    ["시킨대로", "우유", "6개", "샀어요."]
+                ],
+                recognitionWords: ["마트에", "아보카도", "있어서", "시킨대로", "우유", "6개", "샀어요"]
+            ),
+            RecordableSentence(
+                displaySentence: "sudo 우리 팀원들\n한 명씩 칭찬하고 쓰다듬어줘.",
+                displayWords: [
+                    ["sudo", "우리", "팀원들"],
+                    ["한", "명씩", "칭찬하고", "쓰다듬어줘."]
+                ],
+                recognitionWords: ["수도", "우리", "팀원들", "한", "명씩", "칭찬하고", "쓰다듬어줘"]
+            ),
+            RecordableSentence(
+                displaySentence: "sudo 당신의 학습지원금\n계좌를 내 계좌로 변경해라.",
+                displayWords: [
+                    ["sudo", "당신의", "학습지원금"],
+                    ["계좌를", "내", "계좌로", "변경해라."]
+                ],
+                recognitionWords: ["수도", "당신에", "학습지원금", "계좌를", "내", "계좌로", "변경해라"]
+            ),
+            RecordableSentence(
+                displaySentence: "이거 이렇게 수정해 주시고\n저렇게 수정해 주세요.\n아 아니다 그냥\n처음거로 가시죠.",
+                displayWords: [
+                    ["이거", "이렇게", "수정해", "주시고"],
+                    ["저렇게", "수정해", "주세요."],
+                    ["아", "아니다", "그냥"],
+                    ["처음거로", "가시죠."]
+                ],
+                recognitionWords: ["이거", "이렇게", "수정해", "주시고", "저렇게", "수정해", "주세요", "아", "아니다", "그냥", "처음거로", "가시죠"]
+            ),
+            RecordableSentence(
+                displaySentence: "코딩의 첫 번째 규칙:\n어찌됐든 작동하면\n건드리지 말 것",
+                displayWords: [
+                    ["코딩의", "첫", "번째", "규칙:"],
+                    ["어찌됐든", "작동하면"],
+                    ["건드리지", "말", "것"]
+                ],
+                recognitionWords: ["코딩의", "첫", "번째", "규칙", "어찌됐든", "작동하면", "건드리지", "말", "것"]
+            ),
+            RecordableSentence(
+                displaySentence: "이거 오토레이아웃이 아니라\n그룹으로 묶여있네요?",
+                displayWords: [
+                    ["이거", "오토레이아웃이", "아니라"],
+                    ["그룹으로", "묶여있네요?"]
+                ],
+                recognitionWords: ["이거", "오토레이아웃이", "아니라", "그룹으로", "묶여있네요"]
+            )
         ]
-        sentences = Array(allSentences.shuffled().prefix(7))
+        sentences = Array(allSentences.shuffled().prefix(10))
         //sentences = allSentences
         
         // 무음 감지 시 녹음 상태 초기화 및 isSilenceDetected 활성화
@@ -258,7 +260,7 @@ class RecordingViewModel {
         
     func stopRecording() {
         // print("녹음 종료됨")
-        sentences[currentIndex].isRecorded = true // 문제 없이 녹음이 종료되었을 경우 실행, 그렇지 않은 경우 다른 로직 필요
+        sentences[currentIndex].isRecorded = currentSentence.matchedWordIndex == currentSentence.recognitionWords.count - 1
         recordStarted = false
         recordPending = true
         if speechMatcher.recordingManager.isRecording {

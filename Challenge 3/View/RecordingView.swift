@@ -175,13 +175,13 @@ struct RecordingView: View {
                             .padding(.bottom, 30)
                         
                         HStack(spacing: 0) {
-                            ButtonComponent(width: 118, height: 56, cornerRadius: 16, priority: .secondary, status: .active, label: "다시 녹음") {
+                            ButtonComponent(width: 118, height: 56, cornerRadius: 16, priority: recordingViewModel.currentSentence.matchedWordIndex == recordingViewModel.currentSentence.recognitionWords.count - 1 ? .secondary : .primary, status: .active, label: "다시 녹음") {
                                 recordingViewModel.reRecord()
                             }
                             .padding(.trailing, 16)
                             
                             if (recordingViewModel.isLastSentence) {
-                                ButtonComponent(width: 228, height: 56, cornerRadius: 16, priority: .primary, status: .active, label: "분석하기") {
+                                ButtonComponent(width: 228, height: 56, cornerRadius: 16, priority: .primary, status: recordingViewModel.currentSentence.matchedWordIndex == recordingViewModel.currentSentence.recognitionWords.count - 1 ? .active : .disabled, label: "분석하기") {
                                     recordingViewModel.analyze()
                                     analysisStarted = true
                                 }
