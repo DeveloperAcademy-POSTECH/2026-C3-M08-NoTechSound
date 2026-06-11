@@ -5,6 +5,8 @@ struct ResultsView: View {
     @State private var showAlert: Bool = false
     @State private var showMainView: Bool = false
     
+    @Environment(\.displayScale) var displayScale
+    
     var body: some View {
         ZStack {
             TabView(selection: $resultsViewModel.currentPage) {
@@ -25,10 +27,41 @@ struct ResultsView: View {
                 HStack(spacing: 20) {
                     Spacer()
                     
-                    Image("Download")
-                        .resizable()
-                        .frame(width: 18, height: 18)
-                        .foregroundStyle(Color("Gray50"))
+                    if resultsViewModel.currentPage != 0 {
+                        Button(action: {
+                            guard let windowScene = UIApplication.shared.connectedScenes.first(where: { $0.activationState == .foregroundActive }) as? UIWindowScene else { return }
+                            let screenSize = windowScene.screen.bounds.size
+                            
+                            if resultsViewModel.currentPage == 2 {
+                                let targetView = ResultSecondPageView(resultsViewModel: $resultsViewModel)
+                                    .frame(width: screenSize.width, height: screenSize.height)
+                                
+                                let renderer = ImageRenderer(content: targetView)
+                                
+                                renderer.scale = displayScale
+                                
+                                if let image = renderer.uiImage {
+                                    UIImageWriteToSavedPhotosAlbum(image, nil, nil, nil)
+                                }
+                            } else {
+                                let targetView = ResultFirstPageView(resultsViewModel: $resultsViewModel)
+                                    .frame(width: screenSize.width, height: screenSize.height)
+                                
+                                let renderer = ImageRenderer(content: targetView)
+                                
+                                renderer.scale = displayScale
+                                
+                                if let image = renderer.uiImage {
+                                    UIImageWriteToSavedPhotosAlbum(image, nil, nil, nil)
+                                }
+                            }
+                        }) {
+                            Image("Download")
+                                .resizable()
+                                .frame(width: 18, height: 18)
+                                .foregroundStyle(Color("Gray50"))
+                        }
+                    }
                     
                     Button(action: { showAlert = true }) {
                         Image("XIcon")
@@ -49,12 +82,10 @@ struct ResultsView: View {
                                secondaryLabel: "그냥 나가기",
                                primaryAction: {
                     showAlert = false
-                    // 이미지 저장
-                    showMainView = true // 이 코드 대신에 NotificationCenter 활용한 코드로 변경하기
                 },
                                secondaryAction: {
                     showAlert = false
-                    showMainView = true // 이 코드 대신에 NotificationCenter 활용한 코드로 변경하기
+                    NotificationCenter.default.post(name: NSNotification.Name("메인으로"), object: nil)
                 })
             }
             

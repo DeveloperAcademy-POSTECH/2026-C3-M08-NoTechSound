@@ -67,6 +67,9 @@ struct MainView: View {
                 RecordingStartAlertView(isPresented: $showAlert, showRecordingView: $showRecordingView)
             }
         }
+        .onReceive(NotificationCenter.default.publisher(for: NSNotification.Name("메인으로"))) { _ in
+            showRecordingView = false
+        }
     }
 }
 
