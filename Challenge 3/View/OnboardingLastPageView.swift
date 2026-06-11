@@ -1,4 +1,7 @@
 import SwiftUI
+import Speech
+import AVFoundation
+
 
 struct OnboardingLastPageView: View {
     @Binding var isFirstLaunch: Bool
@@ -34,7 +37,13 @@ struct OnboardingLastPageView: View {
                 .padding(.bottom, 130)
                                 
                 ButtonComponent(width: 370, height: 58, cornerRadius: 16, priority: .primary, status: .active, label: "앱 사용하기") {
-                    isFirstLaunch.toggle()
+                    SFSpeechRecognizer.requestAuthorization { _ in //음성인식 권한
+                            AVAudioApplication.requestRecordPermission { _ in // 마이크 권한 요청
+                                DispatchQueue.main.async {
+                                    isFirstLaunch.toggle()
+                                }
+                            }
+                        }
                 }
                 .padding(.bottom, 30)
             }

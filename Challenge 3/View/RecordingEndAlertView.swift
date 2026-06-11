@@ -16,7 +16,8 @@ struct RecordingEndAlertView: View {
             secondaryAction: {
                 isPresented = false
                 onDismissParent()
-            })
+            }
+        )
     }
 }
 
