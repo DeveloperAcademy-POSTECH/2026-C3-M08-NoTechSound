@@ -47,8 +47,10 @@ struct SentencesView: View {
                                                         .tracking(-0.02)
                                                         .foregroundStyle(
                                                             !recordingViewModel.sentences[index].isHighlighted ? .gray600 :
-                                                            globalIndex <= recordingViewModel.sentences[index].matchedWordIndex ? .gray50 : .gray600
-                                                        )
+                                                                recordingViewModel.recordStarted ?
+                                                            (globalIndex <= recordingViewModel.sentences[index].matchedWordIndex ? .gray50 : .gray600) :
+                                                                    .gray50
+                                                            )
                                                 }
                                             }
                                         }
@@ -65,6 +67,7 @@ struct SentencesView: View {
                                                     }
                                                     recordingViewModel.currentIndex = index
                                                     recordingViewModel.highlightSentence(at: index)
+                                                    
                                                 }
                                             }
                                         }

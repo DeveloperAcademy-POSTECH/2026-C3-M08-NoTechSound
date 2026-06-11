@@ -165,7 +165,9 @@ struct RecordingView: View {
                         .padding(.bottom, 120)
                         
                         
-                        Text("목소리가 잘 담겼는지 들어보세요.")
+                        Text(recordingViewModel.currentSentence.matchedWordIndex == recordingViewModel.currentSentence.recognitionWords.count - 1 ? "목소리가 잘 담겼는지 들어보세요." : "일부 구간이 잘 녹음되지 않은 것 같아요.\n문장 전체가 잘 들리는지 확인해 보세요.")
+                            .multilineTextAlignment(.center)
+ 
                             .font(.pretendardMedium16)
                             .frame(height: 21)
                             .tracking(-0.02)
@@ -184,7 +186,8 @@ struct RecordingView: View {
                                     analysisStarted = true
                                 }
                             } else {
-                                ButtonComponent(width: 228, height: 56, cornerRadius: 16, priority: .primary, status: .active, label: "다음 문장") {
+                                // 마지막 인덱스 단어가 포함 되어야 다음문장으로 넘어갈 수 있음.
+                                ButtonComponent(width: 228, height: 56, cornerRadius: 16, priority: .primary, status:  recordingViewModel.currentSentence.matchedWordIndex == recordingViewModel.currentSentence.recognitionWords.count - 1 ? .active : .disabled, label: "다음 문장") {
                                     recordingViewModel.toNextSentence()
                                 }
                             }
