@@ -43,6 +43,8 @@ class RecordingViewModel {
     var recordStarted: Bool = false
     var recordPending: Bool = false
     var isPlaying: Bool = false
+    var artistNames: [String] = []
+    var reliabilities: [Int] = []
     
     enum IndicatorStatus {
         case recording, completed, pending
@@ -100,5 +102,15 @@ class RecordingViewModel {
         recordPending = false
     }
     
-    func analyze() {}
+    func analyze() {
+        Task {
+            do {
+                let output = try await VoiceSimilarityAnalyzer().analyzeMergedRecording()
+                artistNames = output.artistNames
+                reliabilities = output.reliabilities
+            } catch {
+                print("RecordingViewModel.analyze: \(error)")
+            }
+        }
+    }
 }
