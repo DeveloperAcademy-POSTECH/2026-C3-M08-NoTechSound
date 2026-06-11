@@ -57,7 +57,7 @@ final class SoundClassificationAnalyzer {
     }
 
     nonisolated private static func classifyAudioFileSynchronously(at audioURL: URL) throws -> SoundClassificationAnalysis {
-        let modelURL = Bundle.main.url(forResource: "Notech_010_peoplechanged_12", withExtension: "mlmodelc")!
+        let modelURL = Bundle.main.url(forResource: "Notech_Model", withExtension: "mlmodelc")!
         let model = try MLModel(contentsOf: modelURL)
         let request = try SNClassifySoundRequest(mlModel: model)
         request.windowDuration = CMTimeMakeWithSeconds(5.0, preferredTimescale: 48_000)

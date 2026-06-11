@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct ResultFirstPageView: View {
-    @Binding var resultsViewModel: ResultsViewModel
+    var resultsViewModel: ResultsViewModel
     
     var body: some View {
         ZStack {
@@ -28,7 +28,7 @@ struct ResultFirstPageView: View {
                 
                 Spacer()
                                 
-                Text("\(resultsViewModel.reliabilities[0] ?? 100)%")
+                Text("\(resultsViewModel.reliabilities[0])%")
                     .font(.calSansRegular130)
                     .tracking(-0.02)
                     .foregroundStyle(Color.white)
@@ -47,6 +47,6 @@ struct ResultCoverView: View {
 }
 
 #Preview {
-    ResultFirstPageView(resultsViewModel: .constant(ResultsViewModel()))
+    ResultFirstPageView(resultsViewModel: ResultsViewModel())
 //    ResultCoverView()
 }

@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct ResultsView: View {
-    @State var resultsViewModel = ResultsViewModel()
+    @Bindable var resultsViewModel: ResultsViewModel
     @State private var showAlert: Bool = false
     @State private var showMainView: Bool = false
     
@@ -13,15 +13,15 @@ struct ResultsView: View {
                     ResultCoverView()
                         .tag(0)
                     
-                    ResultFirstPageView(resultsViewModel: $resultsViewModel)
+                    ResultFirstPageView(resultsViewModel: resultsViewModel)
                         .tag(1)
                     
-                    ResultSecondPageView(resultsViewModel: $resultsViewModel)
+                    ResultSecondPageView(resultsViewModel: resultsViewModel)
                         .tag(2)
                 }
                 .tabViewStyle(PageTabViewStyle(indexDisplayMode: .never))
                 
-                IndicatorView(resultsViewModel: $resultsViewModel)
+                IndicatorView(resultsViewModel: resultsViewModel)
                 
                 VStack {
                     HStack(spacing: 20) {
@@ -33,7 +33,7 @@ struct ResultsView: View {
                                 let screenSize = windowScene.screen.bounds.size
                                 
                                 if resultsViewModel.currentPage == 2 {
-                                    let targetView = ResultSecondPageView(resultsViewModel: $resultsViewModel, isCaptureMode: true)
+                                    let targetView = ResultSecondPageView(resultsViewModel: resultsViewModel, isCaptureMode: true)
                                         .frame(width: screenSize.width, height: screenSize.height)
                                     
                                     let renderer = ImageRenderer(content: targetView)
@@ -44,7 +44,7 @@ struct ResultsView: View {
                                         UIImageWriteToSavedPhotosAlbum(image, nil, nil, nil)
                                     }
                                 } else {
-                                    let targetView = ResultFirstPageView(resultsViewModel: $resultsViewModel)
+                                    let targetView = ResultFirstPageView(resultsViewModel: resultsViewModel)
                                         .frame(width: screenSize.width, height: screenSize.height)
                                     
                                     let renderer = ImageRenderer(content: targetView)
@@ -123,5 +123,5 @@ struct ResultsView: View {
 }
 
 #Preview {
-    ResultsView()
+    ResultsView(resultsViewModel: ResultsViewModel())
 }

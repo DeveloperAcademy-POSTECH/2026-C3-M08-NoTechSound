@@ -36,4 +36,9 @@ class ResultsViewModel {
     var artistNames: [String] = ["GIRIBOY", "Jay Park", "JENNIE"] // 임시 정보
     
     var reliabilities: [Int] = [72, 20, 8] // 임시 정보
+
+    func update(with output: VoiceSimilarityOutput) {
+        artistNames = output.artistNames
+        reliabilities = output.reliabilities
+    }
 }

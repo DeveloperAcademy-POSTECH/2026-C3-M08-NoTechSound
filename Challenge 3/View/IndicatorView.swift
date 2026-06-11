@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct IndicatorView: View {
-    @Binding var resultsViewModel: ResultsViewModel
+    var resultsViewModel: ResultsViewModel
     
     var body: some View {
         GeometryReader { geometry in
@@ -51,5 +51,5 @@ struct IndicatorView: View {
 }
 
 #Preview {
-    IndicatorView(resultsViewModel: .constant(ResultsViewModel()))
+    IndicatorView(resultsViewModel: ResultsViewModel())
 }

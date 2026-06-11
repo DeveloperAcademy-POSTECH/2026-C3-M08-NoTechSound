@@ -2,6 +2,7 @@ import SwiftUI
 
 struct AnalysisView: View {
     var background = Color("Gray900")
+    var resultsViewModel: ResultsViewModel
     @State private var showResultsView: Bool = false
     
     @Binding var isPresented: Bool
@@ -110,7 +111,7 @@ struct AnalysisView: View {
             }
             
             if showResultsView {
-                ResultsView()
+                ResultsView(resultsViewModel: resultsViewModel)
             }
         }
         .onAppear {
@@ -130,5 +131,5 @@ struct AnalysisView: View {
 }
 
 #Preview {
-    AnalysisView(isPresented: .constant(true))
+    AnalysisView(resultsViewModel: ResultsViewModel(), isPresented: .constant(true))
 }
