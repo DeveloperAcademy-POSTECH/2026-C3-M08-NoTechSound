@@ -45,20 +45,25 @@ class MatchingManager {
 
         // 목표 단어 → 공백 제거 (targetStages에 혹시 공백이 섞여 있을 수 있어서)
         let words = currentStageWords
-        var accumulatedText = ""
+        //var accumulatedText = ""
         var matchedIndex = -1
         
         for (index, word) in words.enumerated() {
-            let cleanedWord = word.replacingOccurrences(of: " ", with: "")
-            accumulatedText += cleanedWord
-            
-            if cleanedRecognized.contains(accumulatedText) {
-                matchedIndex = index
-            } else {
-                break
+                let cleanedWord = word.replacingOccurrences(of: " ", with: "")
+                
+                // 각 단어 음절 중 몇 개가 인식 텍스트에 포함되는지 확인
+                let wordChars = Array(cleanedWord)
+                let recognizedChars = Array(cleanedRecognized)
+                let threshold = max(1, Int(ceil(Double(wordChars.count) * 0.5)))
+                let matchCount = wordChars.filter { recognizedChars.contains($0) }.count
+                
+                if matchCount >= threshold {
+                    matchedIndex = index
+                } else {
+                    break
+                }
             }
-        }
-        return matchedIndex
+            return matchedIndex
     }
     
     /// 다음 단계로 이동

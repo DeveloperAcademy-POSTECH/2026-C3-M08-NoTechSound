@@ -39,6 +39,7 @@ class SpeechMatcherManager: NSObject {
             Task { @MainActor in
             let newIndex = self.matchingManager.checkMatching(recognizedText: text)
                 
+                print("newIndex: \(newIndex), matchingManager.currentIndex: \(self.matchingManager.currentIndex)")
                 print("인식텍스트: \(text), newIndex: \(newIndex), currentStageWords: \(self.matchingManager.currentStageWords)")
                 
             if newIndex > self.matchingManager.currentIndex {
