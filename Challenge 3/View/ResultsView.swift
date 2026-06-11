@@ -44,7 +44,7 @@ struct ResultsView: View {
                                         UIImageWriteToSavedPhotosAlbum(image, nil, nil, nil)
                                     }
                                 } else {
-                                    let targetView = ResultFirstPageView(resultsViewModel: resultsViewModel)
+                                    let targetView = ResultFirstPageView(resultsViewModel: resultsViewModel, isCaptureMode: true)
                                         .frame(width: screenSize.width, height: screenSize.height)
                                     
                                     let renderer = ImageRenderer(content: targetView)
@@ -114,6 +114,18 @@ struct ResultsView: View {
                 
                 if showMainView {
                     MainView()
+                }
+            }
+            .onAppear {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
+                    if resultsViewModel.currentPage < 1 {
+                        resultsViewModel.currentPage += 1
+                    }
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
+                        if resultsViewModel.currentPage < 2 {
+                            resultsViewModel.currentPage += 1
+                        }
+                    }
                 }
             }
 
