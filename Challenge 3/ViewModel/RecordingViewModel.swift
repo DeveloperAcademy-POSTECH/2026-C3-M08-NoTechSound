@@ -8,7 +8,6 @@ import AVFoundation // 마이크 권한이 허용되었는지 확인하기 위�
 class RecordingViewModel {
     var speechMatcher = SpeechMatcherManager()
 
-    var sentences: [RecordableSentence] = []
     init() {
         let allSentences: [RecordableSentence] = [
 
@@ -64,13 +63,12 @@ class RecordingViewModel {
                 recognitionWords: ["오늘", "오후", "통합인거", "아셨어요", "저", "기차표", "바꿔야","돼요"]
             ) ,
             RecordableSentence(
-                displaySentence: "와 맥북에다 커피 쏟았다. \n 어카묘?\n세진 전화번호 아시는 분?",
+                displaySentence: "와 맥북에다 커피 쏟았다.\n세진 전화번호 아시는 분?",
                 displayWords: [
                     ["와", "맥북에다", "커피", "쏟았다."],
-                    ["어카묘?"],
                     ["세진", "전화번호", "아시는", "분?"]
                 ],
-                recognitionWords: ["와", "맥북에다", "커피", "쏟았다", "오가며", "세진", "전화번호", "아시는", "분"]
+                recognitionWords: ["와", "맥북에다", "커피", "쏟았다", "세진", "전화번호", "아시는", "분"]
             ),
             
             RecordableSentence(
@@ -149,8 +147,7 @@ class RecordingViewModel {
                 recognitionWords: ["이거", "오토레이아웃이", "아니라", "그룹으로", "묶여있네요"]
             )
         ]
-        sentences = Array(allSentences.shuffled().prefix(10))
-        //sentences = allSentences
+        sentences = Array(allSentences.shuffled().prefix(5))
         
         // 무음 감지 시 녹음 상태 초기화 및 isSilenceDetected 활성화
         speechMatcher.recordingManager.onSilenceDetected = {
@@ -175,25 +172,25 @@ class RecordingViewModel {
         }
     }
     
-    var randomSentences: [RecordableSentence] = []
+    var sentences: [RecordableSentence] = []
     
     var koreanCountStrings: [String] = ["첫", "두", "세", "네", "다섯", "여섯", "일곱", "여덟", "아홉", "열"]
     
     var currentIndex: Int = 0
     var canMoveTo: Int {
         var count: Int = 0
-        for i in 0..<randomSentences.count {
-            if randomSentences[i].isRecorded {
+        for i in 0..<sentences.count {
+            if sentences[i].isRecorded {
                 count += 1
             }
         }
         return count
     }
-    var totalCount: Int { randomSentences.count }
-    var currentSentence: RecordableSentence { randomSentences[currentIndex] }
+    var totalCount: Int { sentences.count }
+    var currentSentence: RecordableSentence { sentences[currentIndex] }
     var currentKoreanCountString: String { koreanCountStrings[currentIndex] }
     var isLastSentence: Bool { currentIndex == totalCount - 1 }
-    var isRecorded: Bool { randomSentences[currentIndex].isRecorded }
+    var isRecorded: Bool { sentences[currentIndex].isRecorded }
     var recordStarted: Bool = false
     var recordPending: Bool = false
     var isPlaying: Bool = false
@@ -217,13 +214,9 @@ class RecordingViewModel {
         }
     }
     
-    func getRandomSentences() {
-        self.randomSentences = Array(sentences.shuffled().prefix(5))
-    }
-    
     func highlightSentence(at index: Int) {
-        for i in 0..<randomSentences.count {
-            randomSentences[i].isHighlighted = (i == index)
+        for i in 0..<sentences.count {
+            sentences[i].isHighlighted = (i == index)
         }
     }
     
