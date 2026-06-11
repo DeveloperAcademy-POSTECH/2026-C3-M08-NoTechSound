@@ -2,6 +2,7 @@ import SwiftUI
 
 struct AnalysisView: View {
     var background = Color("Gray900")
+    var resultsViewModel: ResultsViewModel
     @State private var showResultsView: Bool = false
     
     @Binding var isPresented: Bool
@@ -10,7 +11,7 @@ struct AnalysisView: View {
     @State private var progress = 0.1
     var color = Color("Main500")
     var lineWidth: CGFloat = 6
-    private var analysisComplete: Bool { progress == 1.0 }
+    @State private var analysisComplete: Bool = false
     
     var body: some View {
         ZStack {
@@ -18,10 +19,6 @@ struct AnalysisView: View {
                 .ignoresSafeArea(.all)
             
             VStack(spacing: 0) {
-                if analysisComplete {
-                    Spacer()
-                }
-                
                 ZStack {
                     Circle()
                         .frame(width: 110, height: 110)
@@ -49,8 +46,6 @@ struct AnalysisView: View {
                             )
                             .frame(width: 140, height: 140)
                             .rotationEffect(Angle(degrees: -90))
-                        //                            .animation(.linear(duration: 0.3), value: progress)
-                        
                     }
                 }
                 .padding(.bottom, 22)
@@ -61,17 +56,20 @@ struct AnalysisView: View {
                     .tracking(-0.02)
                     .foregroundStyle(Color("Gray50"))
                 
-                Text(analysisComplete ? "결과를 확인해보세요." : "분석이 완료되면 알림으로 알려드릴게요.\n앱을 닫아도 괜찮아요.")
+                Text(analysisComplete ? "결과를 확인해보세요." : "잠시만 기다려주세요.")
                     .font(.pretendardMedium18)
                     .foregroundStyle(Color("Gray300"))
                     .multilineTextAlignment(.center)
                     .padding(.vertical, 14.4)
                     .lineSpacing(18 * 1.4 - 18)
-                    .padding(.bottom, analysisComplete ? 0 : 133)
+            }
+            .offset(y: -150)
+            
+            
+            VStack {
+                Spacer()
                 
                 if analysisComplete {
-                    Spacer()
-                    
                     ButtonComponent(width: 362, height: 56, cornerRadius: 16, priority: .primary, status: .active, label: "분석 결과 보기") {
                         DispatchQueue.main.asyncAfter(deadline: .now()) {
                             withAnimation(.snappy(duration: 0.5)) {
@@ -105,30 +103,30 @@ struct AnalysisView: View {
                     .frame(width: 322)
                     .background(Color("Gray700"))
                     .clipShape(.rect(cornerRadius: 8))
-                    
+                    .padding(.bottom, 60)
                 }
             }
             
             if showResultsView {
-                ResultsView()
+                ResultsView(resultsViewModel: resultsViewModel)
             }
         }
         .onAppear {
             if let randomTip = tipSentences.randomElement() {
                 tipSentence = randomTip
             }
-            
-            // 아래 DispatchQueue 코드는 분석 완료 화면을 보기 위한 목업이기 때문에 지우셔도 괜찮습니다~
-            DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
+            DispatchQueue.main.asyncAfter(deadline: .now()) {
                 withAnimation(.easeInOut(duration: 3.0)) {
                     progress = 1.0
                 }
+                DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
+                    analysisComplete = true
+                }
             }
-            // 여기까지~
         }
     }
 }
 
 #Preview {
-    AnalysisView(isPresented: .constant(true))
+    AnalysisView(resultsViewModel: ResultsViewModel(), isPresented: .constant(true))
 }

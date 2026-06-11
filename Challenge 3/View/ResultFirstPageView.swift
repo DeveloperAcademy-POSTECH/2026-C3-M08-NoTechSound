@@ -1,7 +1,11 @@
 import SwiftUI
 
 struct ResultFirstPageView: View {
-    @Binding var resultsViewModel: ResultsViewModel
+    var resultsViewModel: ResultsViewModel
+    
+    @State var isCaptureMode: Bool = false
+    
+    @State var offsetX: CGFloat = 400
     
     var body: some View {
         ZStack {
@@ -28,13 +32,21 @@ struct ResultFirstPageView: View {
                 
                 Spacer()
                                 
-                Text("\(resultsViewModel.reliabilities[0] ?? 100)%")
+                Text("\(resultsViewModel.reliabilities[0])%")
                     .font(.calSansRegular130)
                     .tracking(-0.02)
                     .foregroundStyle(Color.white)
+                    .offset(x: isCaptureMode ? 0 : offsetX)
             }
         }
         .ignoresSafeArea()
+        .onAppear {
+            DispatchQueue.main.asyncAfter(deadline: .now()) {
+                withAnimation(.smooth(duration: 2.5)) {
+                    offsetX = 0
+                }
+            }
+        }
     }
 }
 
@@ -47,6 +59,6 @@ struct ResultCoverView: View {
 }
 
 #Preview {
-    ResultFirstPageView(resultsViewModel: .constant(ResultsViewModel()))
+    ResultFirstPageView(resultsViewModel: ResultsViewModel())
 //    ResultCoverView()
 }

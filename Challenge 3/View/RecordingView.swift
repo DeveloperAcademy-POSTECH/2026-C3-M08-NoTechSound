@@ -199,7 +199,7 @@ struct RecordingView: View {
             }
             
             if analysisStarted {
-                AnalysisView(isPresented: $analysisStarted)
+                AnalysisView(resultsViewModel: recordingViewModel.resultsViewModel, isPresented: $analysisStarted)
             }
         }
     }

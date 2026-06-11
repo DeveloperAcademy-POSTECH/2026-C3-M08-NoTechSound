@@ -7,6 +7,7 @@ import AVFoundation // 마이크 권한이 허용되었는지 확인하기 위�
 @Observable
 class RecordingViewModel {
     var speechMatcher = SpeechMatcherManager()
+    var resultsViewModel = ResultsViewModel()
 
     init() {
         let allSentences: [RecordableSentence] = [
@@ -171,7 +172,6 @@ class RecordingViewModel {
             }
         }
     }
-    
     var sentences: [RecordableSentence] = []
     
     var koreanCountStrings: [String] = ["첫", "두", "세", "네", "다섯", "여섯", "일곱", "여덟", "아홉", "열"]
@@ -194,7 +194,7 @@ class RecordingViewModel {
     var recordStarted: Bool = false
     var recordPending: Bool = false
     var isPlaying: Bool = false
-
+    var reliabilities: [Int] = []
     var showPermissionDeniedAlert: Bool = false   // 권한 없을 때 Alert 표시 여부
     var isSilenceDetected: Bool = false     // 10초 이상 침묵 감지 여부
 
@@ -292,19 +292,24 @@ class RecordingViewModel {
         speechMatcher.startRecording()
     }
     
-//    func analyze() {
-//        let recordingURLs = speechMatcher.allRecordingURLs()
-//        print("ML 전달 준비 완료: \(recordingURLs)")
-//        // TODO: ML 팀원 코드 연결 예정
+
+
 //        // TODO: ML 분석 완료 후 아래 호출할 것 (개인정보 보호, 다쓴 녹음 파일 삭제)
 //        // speechMatcher.recordingManager.clearAllRecordings()
 
-        func analyze() {
-            if let mergedURL = speechMatcher.mergeAllRecordings() {
-                print("ML 전달 준비 완료: \(mergedURL)")
-                // TODO: ML 팀원 코드 연결 예정
+    func analyze() {
+        if let mergedURL = speechMatcher.mergeAllRecordings() {
+            print("ML 전달 준비 완료: \(mergedURL)")
+            Task {
+                do {
+                    let output = try await VoiceSimilarityAnalyzer().analyze(wavURL: mergedURL)
+                    await MainActor.run {
+                        resultsViewModel.update(with: output)
+                    }
+                } catch {
+                    print("RecordingViewModel.analyze: \(error)")
+                }
             }
         }
-        
     }
-
+}

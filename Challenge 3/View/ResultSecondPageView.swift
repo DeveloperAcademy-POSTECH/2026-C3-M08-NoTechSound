@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct ResultSecondPageView: View {
-    @Binding var resultsViewModel: ResultsViewModel
+    var resultsViewModel: ResultsViewModel
     
     var background1 = Color("Gray100")
     var background2 = Color("Gray50")
@@ -80,5 +80,5 @@ struct ResultSecondPageView: View {
 }
 
 #Preview {
-    ResultSecondPageView(resultsViewModel: .constant(ResultsViewModel()))
+    ResultSecondPageView(resultsViewModel: ResultsViewModel())
 }
