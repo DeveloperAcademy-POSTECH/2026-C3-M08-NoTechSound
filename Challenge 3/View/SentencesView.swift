@@ -19,17 +19,17 @@ struct SentencesView: View {
                             VStack(alignment: .leading) {
                                 if index == recordingViewModel.sentences.count - 1 as Int{
                                     Text("마지막 문장")
-                                        .font(recordingViewModel.randomSentences[index].isHighlighted ? .pretendardSemiBold16 : .pretendardSemiBold14)
+                                        .font(recordingViewModel.sentences[index].isHighlighted ? .pretendardSemiBold16 : .pretendardSemiBold14)
                                         .tracking(-0.02)
-                                        .frame(height: recordingViewModel.randomSentences[index].isHighlighted ? 26 : 22)
-                                        .foregroundStyle(recordingViewModel.randomSentences[index].isHighlighted ? .main500 : .gray600)
+                                        .frame(height: recordingViewModel.sentences[index].isHighlighted ? 26 : 22)
+                                        .foregroundStyle(recordingViewModel.sentences[index].isHighlighted ? .main500 : .gray600)
                                         .padding(.bottom, 3.5)
                                 } else {
                                     Text("\(recordingViewModel.koreanCountStrings[index])번째 문장")
-                                        .font(recordingViewModel.randomSentences[index].isHighlighted ? .pretendardSemiBold16 : .pretendardSemiBold14)
+                                        .font(recordingViewModel.sentences[index].isHighlighted ? .pretendardSemiBold16 : .pretendardSemiBold14)
                                         .tracking(-0.02)
-                                        .frame(height: recordingViewModel.randomSentences[index].isHighlighted ? 26 : 22)
-                                        .foregroundStyle(recordingViewModel.randomSentences[index].isHighlighted ? .main500 : .gray600)
+                                        .frame(height: recordingViewModel.sentences[index].isHighlighted ? 26 : 22)
+                                        .foregroundStyle(recordingViewModel.sentences[index].isHighlighted ? .main500 : .gray600)
                                         .padding(.bottom, 3.5)
                                 }
                                 
@@ -61,7 +61,7 @@ struct SentencesView: View {
                                             if recordingViewModel.getStatus(at: index) != .recording {
                                                 if index <= recordingViewModel.canMoveTo {
                                                     recordingViewModel.recordStarted = false
-                                                    recordingViewModel.recordPending = recordingViewModel.randomSentences[index].isRecorded
+                                                    recordingViewModel.recordPending = recordingViewModel.sentences[index].isRecorded
                                                     withAnimation {
                                                         proxy.scrollTo(index, anchor: .center)
                                                     }
@@ -74,11 +74,11 @@ struct SentencesView: View {
                                     
                                     Spacer()
                                     
-                                    if (recordingViewModel.randomSentences[index].isRecorded) {
+                                    if (recordingViewModel.sentences[index].isRecorded) {
                                         Image("Check")
                                             .resizable()
-                                            .frame(width: recordingViewModel.randomSentences[index].isHighlighted ? 24.38 : 22.76, height: recordingViewModel.randomSentences[index].isHighlighted ? 17.82 : 16.63)
-                                            .foregroundStyle(recordingViewModel.randomSentences[index].isHighlighted ? Color("Main500") : Color("Gray600"))
+                                            .frame(width: recordingViewModel.sentences[index].isHighlighted ? 24.38 : 22.76, height: recordingViewModel.sentences[index].isHighlighted ? 17.82 : 16.63)
+                                            .foregroundStyle(recordingViewModel.sentences[index].isHighlighted ? Color("Main500") : Color("Gray600"))
                                             .padding(.bottom, 40)
                                     }
                                 }
@@ -92,11 +92,10 @@ struct SentencesView: View {
                     .frame(width: 362)
                 }
                 .onAppear {
-                    recordingViewModel.getRandomSentences()
-                    let lastIndex = recordingViewModel.randomSentences.count - 1
+                    let lastIndex = recordingViewModel.sentences.count - 1
                     guard lastIndex >= 0 else { return }
                     
-                    recordingViewModel.randomSentences[0].isHighlighted = true
+                    recordingViewModel.sentences[0].isHighlighted = true
                     
                     DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
                         proxy.scrollTo(lastIndex, anchor: .center)
